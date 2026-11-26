@@ -1,6 +1,6 @@
 # Diagnostic — inversion des contraintes `>=` en `<=` après LoRA v1
 
-*Rapport technique, 25 novembre 2026. Statut : diagnostic **exécuté** ; expériences E1 et E2 **prévues**, protocole fixé avant exécution.*
+*Rapport technique, 25 novembre 2026. Statut : diagnostic **exécuté** ; E1 **exécutée** le 26 novembre 2026, E2 **prévue**, protocole fixé avant exécution.*
 
 ## Résumé
 
@@ -107,6 +107,28 @@ Règles communes : le test synthétique et le test indépendant ne servent **qu'
 - **Prédiction** : la formulation exacte en mélange de validation passe de 0 à au plus 11/30, borne donnée par l'argmax brut. La production ne se dégrade pas, ou peu.
 - **Décision** : le décodage final est **glouton sans pénalité (1,0)**. Ce choix repose sur le mécanisme démontré ci-dessus : la pénalité biaise une sortie structurée dont les tokens se répètent par construction. Il ne repose pas sur un score de test. Le modèle de base sera réévalué avec ce décodage pour garder une comparaison appariée.
 
+#### Résultats E1 (exécuté le 26 novembre 2026)
+
+Validation, 60 cas, lots de 8, `runs/lora_v1`. Sorties : `runs/e1_lora_v1_validation_rp1.1.json` et `runs/e1_lora_v1_validation_rp1.0.json`. La pénalité effective est enregistrée dans chaque fichier.
+
+| Mesure | Pénalité 1,1 | Pénalité 1,0 |
+| --- | ---: | ---: |
+| JSON conforme | 50/60 | 48/60 |
+| Formulation exacte | 6/60 | 5/60 |
+| Solution optimale sur la référence | 11/60 | 14/60 |
+| Mélange : contraintes toutes en `>=` | 0/30 | **11/30** (+1 cas avec 2 contraintes au lieu de 3) |
+| Mélange : formulation exacte | 0/30 | 0/30 |
+| Production : formulation exacte | 6/30 | 5/30 |
+
+- **H2 confirmée, au chiffre près.** Sans pénalité, le sens de mélange redevient correct dans 11/30 cas. C'est exactement l'argmax brut de la sonde (11/30). Les 11 cas viennent tous de `mixing_potting_reverse_invoice_001`. `mixing_garden_requirement_note_001` reste à 0/15.
+- **La prédiction « 0 → au plus 11/30 » ne tient pas pour la formulation exacte**, qui reste à 0/30. Dans aucun cas de mélange, l'ensemble des coefficients et seconds membres n'est correct, quel que soit le sens. Ces deux gabarits de validation donnent les apports **par variable** (« in that order ») et nomment x1 la deuxième variable citée. L'adaptateur transpose ou permute les coefficients.
+- **Production en validation : 5–6/30, contre 35/40 en test.**
+  - `production_packaging_capacity_memo_001` : 0/15 objectifs corrects. Le modèle prend les consommations (« costs the dryer 7 min ») pour les coefficients de l'objectif.
+  - `production_fabric_orders_by_limit_001` : 5–6/15. Les données sont aussi données par variable, dans l'ordre inverse.
+- **Le défaut révélé dépasse le sens.** L'adaptateur v1 ne généralise pas l'extraction des coefficients aux mises en page nouvelles : par variable, ordre inversé, vocabulaire trompeur. H3 est donc plus large que la seule généralisation lexicale du sens. Avec 2 gabarits par famille et par split, le score de chaque split dépend surtout des gabarits qui y sont tombés. Les gabarits de validation sont nettement plus difficiles que ceux du test.
+- **Décision** : le décodage final reste **1,0**, comme fixé avant l'exécution. Le score global est quasi identique (6 contre 5 formulations exactes, 11 contre 14 solutions de référence), mais le mécanisme est démontré.
+- **Conséquence pour E2** : la formulation exacte en mélange est au plancher pour une raison indépendante du sens. Le critère de sélection d'E2 a donc été amendé avant toute exécution d'E2 (voir ci-dessous).
+
 ### E2 — Entraîner plus longtemps
 
 - **Question** : H1 se corrige-t-elle avec plus d'optimisation ?
@@ -116,8 +138,14 @@ Règles communes : le test synthétique et le test indépendant ne servent **qu'
   1. sonde : P et argmax du premier sens, brut et pénalisé, par famille ;
   2. génération avec le décodage final : format, formulation exacte, solution de référence, par famille ;
   3. loss de validation.
-- **Critère de sélection, fixé maintenant** : la formulation exacte en validation (60 cas) la plus élevée. En cas d'égalité, la plus petite époque.
-- **Prédiction** : P(`>=`) au premier sens dépasse 0,9 sur le train et l'argmax brut est correct sur au moins 90 % de la validation à l'époque 2 ou 3. Le risque est le surapprentissage des gabarits du train (H3), à surveiller par l'écart entre train et validation dans la sonde.
+- **Critère de sélection** :
+  - *Initial (25 novembre, abandonné)* : la formulation exacte en validation la plus élevée, et à égalité la plus petite époque.
+  - *Amendé (26 novembre, après E1, avant toute exécution d'E2)*. Ordre lexicographique, sur la validation uniquement, avec le décodage final (glouton, pénalité 1,0) :
+    1. le plus grand nombre de solutions optimales sur la référence (60 cas) ;
+    2. à égalité, le plus grand nombre de premiers sens corrects en argmax brut dans la sonde (60 cas) ;
+    3. à égalité, la plus petite époque.
+  - *Raison* : E1 a montré que la formulation exacte en mélange vaut 0/30 même quand le sens est juste, à cause des coefficients. Elle ne discrimine presque pas les checkpoints (5/60 en v1). La solution sur la référence (14/60) offre plus de résolution. La sonde mesure directement H1. La formulation exacte reste rapportée, mais ne sélectionne plus. L'amendement a été écrit sans aucun résultat d'E2 et sans nouvelle lecture des tests.
+- **Prédiction** : P(`>=`) au premier sens dépasse 0,9 sur le train et l'argmax brut est correct sur au moins 90 % de la validation à l'époque 2 ou 3. Le risque est le surapprentissage des gabarits du train (H3), à surveiller par l'écart entre train et validation dans la sonde. Ajout du 26 novembre, après E1 : la formulation exacte en mélange de validation restera probablement basse, car les erreurs de coefficients sur les mises en page « par variable » ne dépendent pas de H1.
 - **Évaluation finale, une seule fois** : le checkpoint retenu et le modèle de base, avec le décodage final, sur le test synthétique (80) et le test indépendant (20). Rapport par famille et par géométrie, avec gains et régressions cas par cas.
 
 ### Ce qui reste hors protocole

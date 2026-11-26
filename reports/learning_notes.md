@@ -3,6 +3,16 @@
 Journal du projet : décisions prises, raisons, ce qui a été réellement exécuté. 
 Les valeurs exactes de la machine sont dans `runs/computer_state.json`.
 
+## 26 novembre 2026 — E1 : décodage sans pénalité de répétition
+
+`evaluate.py` accepte maintenant `--repetition-penalty`. Sans l'option, la valeur héritée de Qwen (1,1) s'applique, comme en v1. La valeur effective est enregistrée dans `repetition_penalty_effective`. Si on passe 1,0 explicitement, cette valeur n'est pas écrasée : `_prepare_generation_config` ne complète que les champs à `None`, vérifié dans le code source de transformers 5.22.1.
+
+Exécuté sur la validation (60 cas, lots de 8) avec `runs/lora_v1` : formulation exacte 6/60 à 1,1 et 5/60 à 1,0. En mélange, les contraintes toutes en `>=` passent de 0/30 à 11/30, exactement l'argmax brut prédit par la sonde. Pourtant, la formulation exacte en mélange reste à 0/30 : les coefficients sont faux dans tous les cas. Les gabarits de validation présentent les données par variable et en ordre inversé, et la v1 ne sait pas les lire. La production de validation n'atteint que 5–6/30, contre 35/40 en test.
+
+À retenir : chaque split ne contient que 2 gabarits par famille, et son score dépend surtout de ces gabarits. Le décodage final reste 1,0, comme fixé avant l'exécution. Détails : `reports/diagnostic_sens_contraintes.md`, section E1.
+
+Amendement d'E2, décidé avant son exécution : le checkpoint sera sélectionné d'abord sur la solution optimale sur la référence en validation, puis sur l'argmax brut du premier sens dans la sonde, puis sur la plus petite époque. La formulation exacte est au plancher en mélange pour une raison étrangère au sous-apprentissage, et ne peut donc pas départager les époques.
+
 ## 25 novembre 2026 — Environnement réellement utilisé pour la v1
 
 L'étape 1A avait retenu le Python de Miniconda (3.11.4, torch 2.11.0+cu128) et aligné `requirements.txt` sur cet environnement. L'entraînement, les évaluations et la sonde de la v1 ont en fait tourné avec `C:\Python313` (Python 3.13.5), premier `python` trouvé dans le PATH : torch 2.8.0+cu128, transformers 5.22.1, peft 0.21.2, numpy 2.4.3, SciPy 1.16.1. Les journaux `runs/lora_v1/training.json` et `runs/*_v1.json` le confirment ; `runs/computer_state.json` décrit l'environnement Miniconda du 5 novembre. `requirements.txt` est aligné sur l'environnement de la v1 et réduit aux paquets importés par le code. Pour la suite, lancer les commandes avec un interpréteur explicite.

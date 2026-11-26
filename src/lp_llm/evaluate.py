@@ -31,7 +31,9 @@ object, with no markdown or explanation. Use exactly these keys:
 Use the units of the statement and keep each variable's stated meaning."""
 
 
-def evaluate(dataset: Path, cache_dir: Path, adapter: Path | None = None, batch_size: int = 1) -> dict:
+def evaluate(dataset: Path, cache_dir: Path, adapter: Path | None = None, batch_size: int = 1,
+             repetition_penalty: float | None = None) -> dict:
+    """repetition_penalty=None keeps the value inherited from the model's generation config (1.1 for Qwen)."""
     if batch_size < 1:
         raise ValueError("Batch size must be positive.")
     content = dataset.read_text(encoding="utf-8")
@@ -60,7 +62,10 @@ def evaluate(dataset: Path, cache_dir: Path, adapter: Path | None = None, batch_
         max_new_tokens=MAX_NEW_TOKENS,
         eos_token_id=model.generation_config.eos_token_id,
         pad_token_id=model.generation_config.pad_token_id,
+        repetition_penalty=repetition_penalty,
     )
+    effective_penalty = (repetition_penalty if repetition_penalty is not None
+                         else model.generation_config.repetition_penalty)
     eos = generation.eos_token_id
     eos_ids = {eos} if isinstance(eos, int) else set(eos)
 
@@ -114,6 +119,7 @@ def evaluate(dataset: Path, cache_dir: Path, adapter: Path | None = None, batch_
         "scipy": scipy.__version__,
         "system_prompt": SYSTEM_PROMPT,
         "generation": generation.to_diff_dict(),
+        "repetition_penalty_effective": effective_penalty,
         "batch_size": batch_size,
         "elapsed_seconds": round(perf_counter() - start, 2),
         "total": len(predictions),
@@ -129,6 +135,8 @@ def main() -> None:
     parser.add_argument("--adapter", type=Path)
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--repetition-penalty", type=float,
+                        help="Override the penalty inherited from the model (1.1 for Qwen); 1.0 disables it.")
     args = parser.parse_args()
     if args.adapter is not None and args.output is None:
         parser.error("Provide --output when evaluating an adapter.")
@@ -137,7 +145,7 @@ def main() -> None:
         parser.error(f"{args.output} already exists. Choose a new --output.")
     if args.batch_size < 1:
         parser.error("Batch size must be positive.")
-    result = evaluate(args.dataset, args.cache_dir, args.adapter, args.batch_size)
+    result = evaluate(args.dataset, args.cache_dir, args.adapter, args.batch_size, args.repetition_penalty)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x", encoding="utf-8") as handle:
         json.dump(result, handle, ensure_ascii=False, indent=2)
