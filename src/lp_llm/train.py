@@ -116,10 +116,29 @@ def train_adapter(train: list, validation: list, tokenizer, config: dict, cache:
                  for key, tensor in make_batch([row], tokenizer.pad_token_id).items()}
         return model(**batch).loss
 
+    def save_checkpoint(directory: Path) -> None:
+        directory.mkdir(parents=True, exist_ok=False)
+        model.save_pretrained(directory)
+        run = {
+            "model": MODEL_ID, "revision": REVISION, "system_prompt": SYSTEM_PROMPT,
+            "corpus_manifest_sha256_utf8_lf": fingerprint,
+            "config": config, "train_examples": len(train), "validation_examples": len(validation),
+            "trainable_parameters": sum(parameter.numel() for parameter in trainable),
+            "torch": torch.__version__, "transformers": transformers.__version__,
+            "peft": peft_version, "gpu": torch.cuda.get_device_name(0),
+            "elapsed_seconds": round(perf_counter() - start, 2),
+            "peak_vram_bytes": torch.cuda.max_memory_allocated(),
+            "history": list(history),
+        }
+        (directory / "training.json").write_text(
+            json.dumps(run, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        print(f"Adapter saved to {directory}", flush=True)
+
     history = []
     step = 0
     start = perf_counter()
     torch.cuda.reset_peak_memory_stats()
+    output.mkdir(parents=True, exist_ok=False)
     for epoch in range(config["epochs"]):
         model.train()
         order = list(training_rows)
@@ -152,22 +171,7 @@ def train_adapter(train: list, validation: list, tokenizer, config: dict, cache:
         }
         history.append(metrics)
         print(json.dumps(metrics, allow_nan=False), flush=True)
-
-    output.mkdir(parents=True, exist_ok=False)
-    model.save_pretrained(output)
-    run = {
-        "model": MODEL_ID, "revision": REVISION, "system_prompt": SYSTEM_PROMPT,
-        "corpus_manifest_sha256_utf8_lf": fingerprint,
-        "config": config, "train_examples": len(train), "validation_examples": len(validation),
-        "trainable_parameters": sum(parameter.numel() for parameter in trainable),
-        "torch": torch.__version__, "transformers": transformers.__version__,
-        "peft": peft_version, "gpu": torch.cuda.get_device_name(0),
-        "elapsed_seconds": round(perf_counter() - start, 2),
-        "peak_vram_bytes": torch.cuda.max_memory_allocated(),
-        "history": history,
-    }
-    (output / "training.json").write_text(json.dumps(run, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    print(f"Adapter saved to {output}")
+        save_checkpoint(output / f"epoch_{epoch + 1}")
 
 
 def main() -> None:
