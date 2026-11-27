@@ -51,7 +51,8 @@ The penalised probe predicts the generated first sense in 78/78 readable synthet
 ## Next iteration
 
 - **E1 (run, 26 November 2026)**: on validation, removing the inherited repetition penalty restores the mixing constraint sense in 11/30 cases, as the probe predicted, but exact mixing formulation stays 0/30: validation templates list coefficients per variable in reversed order and the v1 adapter misreads them. Final decoding is greedy without penalty (1.0), as fixed before execution.
-- **E2 (planned, not run)**: three epochs with one checkpoint per epoch. The selection criterion was amended after E1 and before E2: reference-optimal solutions on validation, then first-sense probe argmax, then earliest epoch. Then a single final evaluation on the tests.
+- **E2 (run, 27 November 2026)**: three epochs, one checkpoint per epoch. Epoch 1 is bit-identical to v1. Epoch 2 was selected on validation with the criterion amended after E1 and before E2.
+- **Final evaluation (run once)**: exact formulation goes from 0/80 to **45/80** on the synthetic test (v1: 35/80; mixing 10/40 vs 0/40) and from 0/20 to **10/20** on the independent set (v1: 5/20). Remaining issues: 4 production regressions where ceilings become `>=`, and a table-layout mixing template still at 0/20 on sense. Report (French): [reports/rapport_e1_e2.md](reports/rapport_e1_e2.md).
 
 ## Reproduce
 
