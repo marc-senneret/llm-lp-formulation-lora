@@ -19,7 +19,7 @@ Mesures sur la validation, en glouton avec une pénalité de 1,0 :
 
 Le critère amendé retient l'**époque 2**. H1 est confirmée : sur le train, P(`>=`) en mélange passe de 0,54 à 0,998. En validation, le sens culmine à l'époque 2 puis recule, signe d'un début de surapprentissage des gabarits. La formulation exacte en mélange reste à 1/30, car les coefficients des mises en page « par variable » restent mal lus.
 
-L'évaluation finale (base et `epoch_2` sur les deux tests) n'est **pas encore exécutée**. Détails : `reports/diagnostic_sens_contraintes.md`, section E2.
+L'évaluation finale (base et `epoch_2` sur les deux tests) n'est **pas encore exécutée**. Détails : `reports/diagnostic_sens_contraintes.md`, section E2. Le rapport consolidé d'E1 et d'E2, avec la vérification des prédictions et la ventilation par gabarit, est dans `reports/rapport_e1_e2.md`.
 
 ## 27 novembre 2026 — Environnement verrouillé par uv
 
