@@ -3,6 +3,23 @@
 Journal du projet : décisions prises, raisons, ce qui a été réellement exécuté. 
 Les valeurs exactes de la machine sont dans `runs/computer_state.json`.
 
+## 27 novembre 2026 — Environnement verrouillé par uv
+
+En v1, l'interpréteur dépendait du PATH. L'environnement est maintenant verrouillé par uv (0.12.18) :
+- `.python-version` fixe Python 3.13.5 ;
+- `pyproject.toml` épingle les dépendances directes aux versions de la v1 ; torch 2.8.0+cu128 vient de l'index PyTorch cu128, déclaré `explicit` et réservé à torch ;
+- `constraint-dependencies` ramène 46 dépendances transitives aux versions installées dans `C:\Python313` lors de la v1 (sinon uv en résolvait de plus récentes) ;
+- `uv.lock` fige l'arbre complet.
+
+Vérifié après `uv sync --locked` :
+- les 66 paquets du `.venv` sont identiques, version par version, à ceux de l'environnement v1 ;
+- CUDA est disponible sur la RTX 4060 ;
+- les tests passent (90, 1 xfail).
+
+`requirements.txt` est désormais exporté du lock (`uv export`), avec l'index cu128 ajouté à la main pour pip. Les commandes deviennent `uv run python -m lp_llm.<module>`, sans `PYTHONPATH`, car le paquet est installé dans le `.venv`.
+
+Ce que uv ne garantit pas : le pilote NVIDIA et le non-déterminisme des kernels GPU. Le contrôle « `lora_v2/epoch_1` reproduit les 19 pas de `lora_v1` » vaudra donc aussi validation de ce nouvel environnement.
+
 ## 26 novembre 2026 — E1 : décodage sans pénalité de répétition
 
 `evaluate.py` accepte maintenant `--repetition-penalty`. Sans l'option, la valeur héritée de Qwen (1,1) s'applique, comme en v1. La valeur effective est enregistrée dans `repetition_penalty_effective`. Si on passe 1,0 explicitement, cette valeur n'est pas écrasée : `_prepare_generation_config` ne complète que les champs à `None`, vérifié dans le code source de transformers 5.22.1.

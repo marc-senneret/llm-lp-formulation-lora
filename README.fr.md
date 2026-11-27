@@ -6,11 +6,10 @@ Marc a validé les dix cas du pilote v2 et les seize gabarits du corpus synthét
 
 ## Pilote de génération (étape 2)
 
-Depuis la racine du dépôt, dans l'environnement Python où les dépendances de `requirements.txt` sont installées, sous PowerShell :
+Depuis la racine du dépôt, sous PowerShell. L'environnement est verrouillé par [uv](https://docs.astral.sh/uv/) : `.python-version` fixe Python 3.13.5, et `uv.lock` fixe tous les paquets, dépendances transitives comprises, aux versions qui ont produit la v1. Il se crée avec `uv sync --locked`. `requirements.txt` est exporté du lock pour pip.
 
 ```powershell
-$env:PYTHONPATH = 'src'
-python -m lp_llm.generate
+uv run python -m lp_llm.generate
 ```
 
 Cette commande produit cinq exemples par famille, à deux contraintes, dans `runs/generation_pilot_v2/` :
@@ -36,8 +35,7 @@ Le dossier `reviews/validation_pilote_v2/` contient le rapport d'anomalies et de
 Après avoir généré le pilote, régénérer le dossier depuis la racine du dépôt.
 
 ```powershell
-$env:PYTHONPATH = 'src'
-python -m lp_llm.audit_pilot
+uv run python -m lp_llm.audit_pilot
 tectonic --untrusted reviews/validation_pilote_v2/validation.tex
 ```
 
@@ -56,8 +54,7 @@ Le contrôle écrit le rapport même s'il détecte une anomalie. Compiler la sou
 Pour mesurer le modèle de base à partir du cache local du projet sur GPU CUDA, sous PowerShell.
 
 ```powershell
-$env:PYTHONPATH = 'src'
-python -m lp_llm.evaluate
+uv run python -m lp_llm.evaluate
 ```
 
 Le script utilise la révision de Qwen des notebooks, le décodage glouton et un maximum de 256 nouveaux tokens. Les réponses brutes, la consigne et les quatre scores sont écrits dans `runs/base_independent_v1.json`. Pour relancer la mesure, indiquer un autre fichier avec `--output`. Le notebook `evaluate_demo.ipynb` affiche la mesure archivée et permet d'inspecter une réponse brute et son corrigé. Il peut aussi relancer le même code sur GPU.
@@ -67,8 +64,7 @@ Le script utilise la révision de Qwen des notebooks, le décodage glouton et un
 Les fichiers définitifs sont `data/train.jsonl` (300 exemples), `data/validation.jsonl` (60) et `data/test.jsonl` (80). Le manifeste `data/corpus_v1_manifest.json` consigne les empreintes, les graines et les affectations. Les trois JSONL sont identiques à ceux de l'aperçu audité par Marc.
 
 ```powershell
-$env:PYTHONPATH = 'src'
-python -m lp_llm.corpus --output runs/corpus_v1_reproduction
+uv run python -m lp_llm.corpus --output runs/corpus_v1_reproduction
 ```
 
 La commande régénère les lots à partir de `templates/accepted.json`. L'aperçu et le dossier de relecture sont archivés dans `runs/corpus_v1_preview/`.
@@ -80,32 +76,31 @@ Les optima à deux variables positives représentent 65/300 en entraînement (21
 Depuis la racine, sous PowerShell, vérifier le masque de loss avec le tokenizer en cache. Cette commande contrôle les empreintes du train et de la validation, puis affiche les tokens supervisés de deux exemples de longueurs différentes.
 
 ```powershell
-$env:PYTHONPATH = 'src'
-python -m lp_llm.train --check-only
+uv run python -m lp_llm.train --check-only
 ```
 
 Pour entraîner une époque en BF16 sur CUDA, puis évaluer l'adaptateur avec le protocole du modèle de base.
 
 ```powershell
-python -m lp_llm.train
-python -m lp_llm.evaluate --adapter runs/lora_v1 --output runs/lora_independent_v1.json
+uv run python -m lp_llm.train --output runs/lora_v1_reproduction
+uv run python -m lp_llm.evaluate --adapter runs/lora_v1 --output runs/lora_independent_v1.json
 ```
 
-La configuration est dans `configs/sft_lora.json`. Le script sauvegarde l'adaptateur et les mesures d'entraînement dans `runs/lora_v1/`. La loss est calculée sur le JSON et son marqueur de fin. Le prompt et le padding reçoivent le label `-100`.
+La configuration est dans `configs/sft_lora.json`. L'adaptateur v1 et ses mesures d'entraînement sont dans `runs/lora_v1/`. Depuis le 26 novembre 2026, le script sauvegarde un adaptateur par époque dans `<output>/epoch_{k}/`. La v1 a été évaluée avec la pénalité de répétition de 1,1 héritée de Qwen, qui reste la valeur par défaut quand on omet `--repetition-penalty`. La loss est calculée sur le JSON et son marqueur de fin. Le prompt et le padding reçoivent le label `-100`.
 
 La comparaison exécutée sur le lot indépendant utilise les archives `runs/base_independent_v1.json` et `runs/lora_independent_v1.json`. Les deux exécutions partagent la même révision, la même consigne et les mêmes réglages de génération. Les quatre mesures et les erreurs restantes sont consignées dans les notes.
 
 Pour reproduire les deux passages du test synthétique, utiliser les mêmes lots de huit et deux fichiers de sortie distincts.
 
 ```powershell
-python -m lp_llm.evaluate --dataset data/test.jsonl --batch-size 8 --output runs/base_synthetic_reproduction.json
-python -m lp_llm.evaluate --dataset data/test.jsonl --batch-size 8 --adapter runs/lora_v1 --output runs/lora_synthetic_reproduction.json
+uv run python -m lp_llm.evaluate --dataset data/test.jsonl --batch-size 8 --output runs/base_synthetic_reproduction.json
+uv run python -m lp_llm.evaluate --dataset data/test.jsonl --batch-size 8 --adapter runs/lora_v1 --output runs/lora_synthetic_reproduction.json
 ```
 
 ## Tests
 
 ```powershell
-python -m pytest -q -p no:cacheprovider
+uv run python -m pytest -q -p no:cacheprovider
 ```
 
 Les tests couvrent le schéma, le solveur, le pilote et le vérificateur. Un test montre qu'un second membre erroné sur une contrainte inactive peut conserver le même optimum tout en faisant échouer la comparaison de formulation. Un test du solveur volontairement faux est marqué `xfail`.

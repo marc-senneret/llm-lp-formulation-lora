@@ -1,0 +1,90 @@
+[project]
+name = "lp-llm"
+version = "0.1.0"
+description = "LoRA fine-tuning of Qwen2.5-1.5B-Instruct to formulate small linear programs as JSON"
+readme = "README.md"
+license = "MIT"
+requires-python = "==3.13.*"
+# Exact versions of the environment that produced the v1 results (25 November 2026).
+dependencies = [
+    "torch==2.8.0+cu128",
+    "transformers==5.22.1",
+    "peft==0.21.2",
+    "accelerate==1.15.0",
+    "huggingface-hub==2.4.0",
+    "tokenizers==0.23.3",
+    "safetensors==0.8.0",
+    "numpy==2.4.3",
+    "scipy==1.16.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.0.2",
+    "ipykernel==6.30.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv]
+# CUDA 12.8 wheels are Windows/Linux only.
+environments = ["sys_platform == 'win32'", "sys_platform == 'linux'"]
+# Transitive packages pinned to the versions installed when v1 ran.
+constraint-dependencies = [
+    "annotated-types==0.7.0",
+    "asttokens==3.0.0",
+    "cffi==1.17.1",
+    "click==8.5.0",
+    "comm==0.2.2",
+    "debugpy==1.8.15",
+    "decorator==5.2.1",
+    "executing==2.2.0",
+    "filelock==3.25.2",
+    "fsspec==2026.2.0",
+    "httpcore2==2.16.0",
+    "httpx2==2.16.0",
+    "iniconfig==2.3.0",
+    "ipython==9.4.0",
+    "jedi==0.19.2",
+    "jupyter-client==8.6.3",
+    "jupyter-core==5.8.1",
+    "markdown-it-py==4.0.0",
+    "markupsafe==3.0.3",
+    "matplotlib-inline==0.1.7",
+    "networkx==3.6.1",
+    "packaging==25.0",
+    "parso==0.8.4",
+    "platformdirs==4.3.8",
+    "pluggy==1.6.0",
+    "prompt-toolkit==3.0.51",
+    "psutil==7.0.0",
+    "pure-eval==0.2.3",
+    "pycparser==2.22",
+    "pydantic-core==2.33.2",
+    "pydantic==2.11.7",
+    "pygments==2.19.2",
+    "python-dateutil==2.9.0.post0",
+    "pywin32==311",
+    "pyyaml==6.0.2",
+    "pyzmq==27.0.0",
+    "regex==2026.9.29",
+    "rich==14.2.0",
+    "setuptools==70.2.0",
+    "tornado==6.5.1",
+    "tqdm==4.67.1",
+    "traitlets==5.14.3",
+    "typer==0.20.0",
+    "typing-inspection==0.4.1",
+    "tzdata==2025.2",
+    "wcwidth==0.2.13",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

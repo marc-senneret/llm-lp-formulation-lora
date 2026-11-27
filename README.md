@@ -48,24 +48,29 @@ The penalised probe predicts the generated first sense in 78/78 readable synthet
 - The synthetic test ran in batches of 8 with left padding, the independent set one case at a time. On 8 control cases the scores match, but 2 of 8 texts differ.
 - The diagnostic was made after reading test outputs. A v2 re-evaluated on these tests would be an iteration, not a blind measurement.
 
-## Next iteration (planned, not run)
+## Next iteration
 
-Protocol fixed before execution in the diagnostic report: E1, decoding without repetition penalty, measured on validation; E2, three epochs with one checkpoint per epoch, selection on validation exact formulation, then a single final evaluation on the tests.
+- **E1 (run, 26 November 2026)**: on validation, removing the inherited repetition penalty restores the mixing constraint sense in 11/30 cases, as the probe predicted, but exact mixing formulation stays 0/30: validation templates list coefficients per variable in reversed order and the v1 adapter misreads them. Final decoding is greedy without penalty (1.0), as fixed before execution.
+- **E2 (planned, not run)**: three epochs with one checkpoint per epoch. The selection criterion was amended after E1 and before E2: reference-optimal solutions on validation, then first-sense probe argmax, then earliest epoch. Then a single final evaluation on the tests.
 
 ## Reproduce
 
-PowerShell, from the repository root, with the dependencies of `requirements.txt` installed:
+The environment is locked with [uv](https://docs.astral.sh/uv/): `.python-version` pins Python 3.13.5 and `uv.lock` pins every package, including transitive ones, to the versions that produced v1 (torch 2.8.0+cu128 from the PyTorch CUDA 12.8 index). `requirements.txt` is exported from the lock for pip users.
+
+PowerShell, from the repository root:
 
 ```powershell
-$env:PYTHONPATH = 'src'
-python -m lp_llm.corpus --output runs/corpus_v1_reproduction   # regenerate the splits
-python -m lp_llm.train --check-only                             # check hashes and loss mask
-python -m lp_llm.train                                          # one epoch, BF16, CUDA
-python -m lp_llm.evaluate                                       # base model, independent set
-python -m lp_llm.evaluate --adapter runs/lora_v1 --output runs/lora_independent_v1.json
-python -m lp_llm.evaluate --dataset data/test.jsonl --batch-size 8 --adapter runs/lora_v1 --output runs/lora_synthetic_reproduction.json
-python -m pytest -q -p no:cacheprovider                         # 90 passed, 1 xfailed
+uv sync --locked                                                       # create .venv from uv.lock
+uv run python -m lp_llm.corpus --output runs/corpus_v1_reproduction   # regenerate the splits
+uv run python -m lp_llm.train --check-only                             # check hashes and loss mask
+uv run python -m lp_llm.train --output runs/lora_v1_reproduction       # one epoch, BF16, CUDA -> epoch_1/
+uv run python -m lp_llm.evaluate --output runs/base_independent_reproduction.json      # base model, independent set
+uv run python -m lp_llm.evaluate --adapter runs/lora_v1 --output runs/lora_independent_reproduction.json
+uv run python -m lp_llm.evaluate --dataset data/test.jsonl --batch-size 8 --adapter runs/lora_v1 --output runs/lora_synthetic_reproduction.json
+uv run python -m pytest -q -p no:cacheprovider                         # 90 passed, 1 xfailed
 ```
+
+The v1 numbers were produced before the per-epoch checkpoints and the `--repetition-penalty` option existed, i.e. with the inherited penalty of 1.1 (the default when the option is omitted). Since 26 November, training writes one adapter per epoch in `<output>/epoch_{k}/`.
 
 Configuration in `configs/sft_lora.json`. Raw predictions, training log and probe output are versioned in `runs/`; adapter weights (17 MB) are not. Versions recorded for the v1 run: torch 2.8.0+cu128, transformers 5.22.1, peft 0.21.2, Windows 11, RTX 4060.
 
