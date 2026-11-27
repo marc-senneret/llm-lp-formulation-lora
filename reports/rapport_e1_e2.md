@@ -1,6 +1,6 @@
 # Décodage sans pénalité et entraînement prolongé : expériences E1 et E2
 
-*Rapport technique, 27 novembre 2026. Statut : E1 et E2 **exécutées** sur la validation, checkpoint **sélectionné** (`runs/lora_v2/epoch_2`). Évaluation finale sur les tests **prévue, non exécutée**. Aucun chiffre de test ne figure dans ce rapport.*
+*Rapport technique, 27 novembre 2026. Statut : E1 et E2 **exécutées** sur la validation, checkpoint **sélectionné** (`runs/lora_v2/epoch_2`). Évaluation finale sur les deux tests **exécutée une fois** le 27 novembre 2026, section 3.5. Les sections 1 à 3.4 ont été écrites avant cette évaluation.*
 
 ## Résumé
 
@@ -20,6 +20,12 @@ Deux expériences ont été pré-enregistrées pour tester H2 puis H1. Toutes le
   - La formulation exacte du mélange plafonne à 1/30.
 
 Conclusion : les deux causes du diagnostic étaient réelles et sont maintenant corrigées. Le facteur limitant est désormais la lecture des coefficients dans des mises en page absentes de l'entraînement (H3, au sens large), et ni le décodage ni la durée d'entraînement n'y répondent. Le levier suivant est la diversité des gabarits d'entraînement.
+
+**Évaluation finale, exécutée une fois après la sélection.** Formulation exacte :
+- test synthétique : 0/80 (base) → **45/80**, contre 35/80 en v1 ; en mélange, 10/40 contre 0/40 ;
+- test indépendant : 0/20 → **10/20**, contre 5/20 en v1.
+
+Il y a 4 régressions en production, où des plafonds deviennent des `>=`. Un gabarit de mélange présenté en tableau (« Minimum total ») reste à 0/20 à cause du sens, alors que ses coefficients sont justes.
 
 ## 1. Contexte et questions
 
@@ -164,6 +170,61 @@ Sens : P moyenne du sens de référence au premier sens (sonde, brute), avec ent
 | `production_fabric_orders_by_limit_001` | consommations **par variable**, ordre inverse | 0,94 (15) / 0,84 (15) / 0,99 (15) | 15 / 15 / 15 | 5 / 9 / 10 | 9/15 |
 | `production_packaging_capacity_memo_001` | « costs the dryer 7 min » : vocabulaire de coût pour une consommation | 0,92 (15) / 0,93 (15) / 0,99 (15) | **0 / 0 / 1** | 2 / 4 / 8 | 0/15 |
 
+### 3.5 Évaluation finale sur les tests (exécutée une fois, 27 novembre 2026)
+
+Conditions figées avant l'exécution (section 7) :
+- checkpoint `runs/lora_v2/epoch_2` ;
+- glouton, pénalité 1,0, 256 nouveaux tokens au maximum ;
+- lots de 8 pour le synthétique et de 1 pour l'indépendant ;
+- modèle de base remesuré avec le même décodage.
+
+Sorties : `runs/final_v2_{base,lora}_{synthetic,independent}.json`. La colonne v1 rappelle les mesures du 25 novembre (pénalité 1,1, une époque). L'écart v1 → v2 combine donc **deux** changements : le décodage et le nombre d'époques.
+
+Scores stricts, au format format / formulation exacte / résolu / solution de référence :
+
+| Sous-ensemble | n | Base v2 | LoRA v1 | **LoRA v2** |
+| --- | ---: | --- | --- | --- |
+| **Synthétique, total** | 80 | 0/0/0/0 | 77/35/77/37 | **79/45/75/46** |
+| production | 40 | 0/0/0/0 | 40/35/40/37 | 40/35/36/35 |
+| mélange | 40 | 0/0/0/0 | 37/**0**/37/0 | 39/**10**/39/11 |
+| optimum sur un axe | 40 | 0/0/0/0 | 39/17/39/19 | 40/24/38/25 |
+| optimum à deux variables positives | 40 | 0/0/0/0 | 38/18/38/18 | 39/21/37/21 |
+| `production_cord_interleaved_001` | 20 | 0/0/0/0 | 20/18/20/18 | 20/19/20/19 |
+| `production_soap_auditor_side_by_side_001` | 20 | 0/0/0/0 | 20/17/20/19 | 20/16/16/16 |
+| `mixing_ink_restock_tuples_001` | 20 | 0/0/0/0 | 19/0/19/0 | 19/**10**/19/11 |
+| `mixing_coating_comparison_sheet_001` | 20 | 0/0/0/0 | 18/0/18/0 | 20/**0**/20/0 |
+| **Indépendant, total** | 20 | 0/0/0/0 | 18/5/17/8 | **19/10/18/11** |
+| production | 10 | 0/0/0/0 | 9/3/9/5 | 9/4/9/5 |
+| mélange | 10 | 0/0/0/0 | 9/2/8/3 | 10/6/9/6 |
+| sens homogènes | 12 | 0/0/0/0 | 12/4/11/4 | 12/8/12/8 |
+| plafonds et minimums mêlés | 8 | 0/0/0/0 | 6/1/6/4 | 7/2/6/3 |
+| optimum à deux variables positives | 15 | 0/0/0/0 | 13/4/12/7 | 14/7/13/8 |
+| optimum sur un axe | 5 | 0/0/0/0 | 5/1/5/1 | 5/3/5/3 |
+
+**Modèle de base.** 0 sur toute la ligne, comme en v1. 98 réponses sur 100 commencent par une balise Markdown, donc le retrait de la pénalité ne change rien au score strict.
+
+**Gains et régressions cas par cas (LoRA v2 contre LoRA v1, formulation exacte).**
+- Synthétique : **14 gains**, dont 10 en mélange (tous de `ink_restock_tuples`), et **4 régressions**, toutes dans `production_soap_auditor_side_by_side_001` à 3 contraintes (`test_production_3c_004`, `_006`, `_011`, `_015`).
+- Indépendant : **5 gains, aucune régression**. En solution de référence, il y a 2 régressions : `independent_production_008` (une contrainte « do not release less than 16 m » mal transcrite) et `independent_mixing_006` (contrainte de volume omise, plafond de sucre écrit en `>=`).
+- Aucun cas correct pour la base n'est perdu par LoRA v2, mais la base n'en réussit aucun.
+
+**Sens des contraintes (LoRA v2, synthétique).**
+
+| Gabarit | Sens corrects | Formulation exacte |
+| --- | ---: | ---: |
+| `mixing_ink_restock_tuples_001` | **20/20** | 10/20 (les 10 autres sont des erreurs de coefficients) |
+| `mixing_coating_comparison_sheet_001` | **0/20** | 0/20 (les 20 sorties ont les **coefficients justes** et tous les sens en `<=`) |
+| Production | 36/40 | 35/40 |
+
+Les 4 cas de production faux sont les 4 régressions de `soap_auditor` : les trois plafonds (« can issue up to », « can run up to ») y sont écrits en `>=`, ce qui rend le problème non borné.
+
+**Lecture.**
+
+1. Le mélange synthétique sort de zéro (0 → 10/40). Le synthétique total passe de 35 à 45/80, et l'indépendant double (5 → 10/20 formulations exactes, 8 → 11/20 solutions de référence).
+2. **Le sens reste le facteur limitant au test, et il dépend du gabarit.** `coating_comparison_sheet` donne les exigences dans un tableau dont la colonne s'intitule « Minimum total ». Le modèle lit parfaitement les coefficients, mais écrit `<=` dans les 20 cas. Le signal « minimum » sous forme d'en-tête de colonne n'est pas appris. `ink_restock_tuples` est juste pour le sens et à moitié juste pour les coefficients.
+3. **Effet nouveau : le sens peut maintenant s'inverser en production.** En v1, le modèle écrivait `<=` par défaut. Après deux époques, il écrit parfois `>=` sur un plafond (`soap_auditor`, 3 contraintes). La décision de sens est donc moins liée à la famille, ce qu'on cherchait, sans être pour autant liée aux marqueurs sémantiques du texte (« up to », « minimum »). C'est cohérent avec la section 5.2.
+4. La sélection sur la validation a choisi un checkpoint qui s'améliore aussi sur les tests. Avec 2 gabarits par famille au test, le score de mélange synthétique (10/40) repose cependant sur un seul gabarit réussi à moitié. L'unité statistique reste le gabarit.
+
 ## 4. Vérification des prédictions pré-enregistrées
 
 | Prédiction | Énoncée le | Résultat | Verdict |
@@ -214,8 +275,8 @@ Ces erreurs sont des erreurs de **compréhension de la structure du texte**, pas
 ## 7. Décisions et suite
 
 1. **Figé pour l'évaluation finale** : checkpoint `runs/lora_v2/epoch_2`, glouton avec une pénalité de 1,0, 256 nouveaux tokens au maximum, consigne et vérificateur inchangés. Lots de 8 pour le synthétique (80) et de 1 pour l'indépendant (20). Le modèle de base est remesuré avec le même décodage.
-2. **Évaluation finale (prévue, non exécutée)** : base et `epoch_2` sur les deux tests, une seule fois. Le rapport donnera les résultats par famille et par géométrie, avec gains et régressions cas par cas.
-3. **Itération suivante (proposée, non engagée)** : agir sur les données, pas sur l'optimisation. Inventorier les mises en page des 8 gabarits du train (ordre de citation contre ordre des variables, présentation par ressource ou par variable, vocabulaire de coût), puis ajouter des gabarits qui couvrent les mises en page manquantes et des problèmes à sens mixtes. Pour une mesure propre, il faudrait aussi un nouveau lot de test, rédigé avant l'entraînement.
+2. **Évaluation finale : exécutée une fois** (section 3.5). Synthétique : 0 → 45/80 formulations exactes, contre 35/80 en v1. Indépendant : 0 → 10/20, contre 5/20 en v1.
+3. **Itération suivante (proposée, non engagée)** : agir sur les données, pas sur l'optimisation. Inventorier les mises en page des 8 gabarits du train (ordre de citation contre ordre des variables, présentation par ressource ou par variable, vocabulaire de coût), puis ajouter des gabarits qui couvrent les mises en page manquantes et des problèmes à sens mixtes. L'évaluation finale ajoute deux cibles. D'une part, les en-têtes de tableau porteurs du sens (« Minimum total »). D'autre part, des plafonds formulés « can run up to » dans des problèmes à 3 contraintes. Pour une mesure propre, il faudrait aussi un nouveau lot de test, rédigé avant l'entraînement.
 
 ## 8. Reproductibilité
 
@@ -225,6 +286,7 @@ Ces erreurs sont des erreurs de **compréhension de la structure du texte**, pas
 | `runs/lora_v2/epoch_{1,2,3}/training.json` | config, versions, historique des loss, temps, VRAM (poids non versionnés) |
 | `runs/e2_epoch{1,2,3}_validation_rp1.0.json` | générations E2 sur la validation |
 | `runs/e2_probe_epoch{1,2,3}.json` | sonde train et validation, base et LoRA, brute et pénalisée |
+| `runs/final_v2_{base,lora}_{synthetic,independent}.json` | évaluation finale |
 | `uv.lock`, `.python-version`, `pyproject.toml` | environnement verrouillé |
 
 Coût : l'entraînement d'E2 a pris 9 min 4 s pour 3 époques sur la RTX 4060, avec un pic de VRAM de 3,8 Gio. Chaque génération de validation prend environ 1 min 45 s.

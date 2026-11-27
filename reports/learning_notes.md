@@ -3,6 +3,20 @@
 Journal du projet : décisions prises, raisons, ce qui a été réellement exécuté. 
 Les valeurs exactes de la machine sont dans `runs/computer_state.json`.
 
+## 27 novembre 2026 — Évaluation finale de la v2 (exécutée une fois)
+
+Base et `runs/lora_v2/epoch_2`, en glouton, pénalité 1,0. Synthétique en lots de 8, indépendant en lots de 1. Sorties : `runs/final_v2_*.json`.
+
+| Formulation exacte | Base | LoRA v1 | LoRA v2 |
+| --- | ---: | ---: | ---: |
+| Synthétique | 0/80 | 35/80 | 45/80 |
+| dont mélange | 0/40 | 0/40 | 10/40 |
+| Indépendant | 0/20 | 5/20 | 10/20 |
+
+Le mélange progresse uniquement grâce à `ink_restock_tuples` : 20/20 sens justes, 10/20 formulations exactes. `coating_comparison_sheet` reste à 0/20 : coefficients justes, mais tous les sens en `<=`. L'en-tête de colonne « Minimum total » n'est pas compris. En production, 4 régressions sur `soap_auditor` à 3 contraintes : les plafonds sont écrits en `>=` et le problème devient non borné. Sur l'indépendant, 5 gains et aucune régression en formulation exacte. La base reste à 0 : 98/100 réponses commencent par une balise Markdown.
+
+L'écart v1 → v2 combine le décodage et les époques. Les tests avaient déjà été lus : c'est une mesure d'itération. Détails : `reports/rapport_e1_e2.md`, section 3.5.
+
 ## 27 novembre 2026 — E2 : trois époques, sélection sur la validation
 
 Lancé par Marc dans le `.venv` uv : `uv run python -m lp_llm.train --config configs/sft_lora_v2.json --output runs/lora_v2`. 57 pas. La loss de validation vaut 0,0512, 0,0463 puis 0,0542.

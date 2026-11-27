@@ -1,6 +1,6 @@
 # Résultats — SFT LoRA de Qwen2.5-1.5B pour formuler des programmes linéaires
 
-*Itération v1, 25 novembre 2026. Tous les chiffres ci-dessous ont été **exécutés** et mesurés. Rien n'est extrapolé.*
+*Itérations v1 (25 novembre 2026) et v2 (27 novembre 2026). Tous les chiffres ci-dessous ont été **exécutés** et mesurés. Rien n'est extrapolé.*
 
 ## En bref
 
@@ -9,6 +9,29 @@ Un adaptateur LoRA (r=16, 0,28 % des paramètres) a été entraîné **en 4 min 
 Le gain dépasse la mise en forme. Même en retirant les balises Markdown du modèle de base, celui-ci ne formule exactement que 10/80 et 1/20 problèmes.
 
 Une limite nette a été trouvée et expliquée : **0/40 en mélange** sur le synthétique. L'analyse en *teacher forcing* l'attribue à un token de décision sous-appris, aggravé par une pénalité de répétition héritée du décodage ([diagnostic](diagnostic_sens_contraintes.md)).
+
+## Itération v2 : diagnostic, correction, réévaluation
+
+Le diagnostic de la v1 a été suivi de deux expériences pré-enregistrées, mesurées sur la validation seulement :
+- **E1** retire la pénalité de répétition héritée (1,1 → 1,0) ;
+- **E2** passe à 3 époques avec un checkpoint par époque.
+
+L'époque 2 a été sélectionnée sur la validation. Puis une évaluation finale unique a été faite sur les deux tests ([rapport](rapport_e1_e2.md)).
+
+| Formulation exacte | Base | LoRA v1 | **LoRA v2** |
+| --- | ---: | ---: | ---: |
+| Test synthétique (80) | 0/80 | 35/80 | **45/80** |
+| dont mélange (40) | 0/40 | 0/40 | **10/40** |
+| Test indépendant (20) | 0/20 | 5/20 | **10/20** |
+| Solution optimale sur la référence, synthétique / indépendant | 0 / 0 | 37 / 8 | **46 / 11** |
+
+Points clés :
+- **Diagnostic confirmé.** Sans la pénalité, le sens correct en mélange de validation passe de 0/30 à exactement 11/30, la valeur que la sonde avait prédite. Avec une époque de plus, P(`>=`) monte de 0,54 à 0,998 sur le train.
+- **Reproductibilité.** Dans un environnement uv verrouillé, l'époque 1 de la v2 est identique bit à bit à l'adaptateur v1.
+- **Limites restantes.** On observe 4 régressions en production, où des plafonds deviennent des `>=`. Un gabarit de test en tableau (« Minimum total ») reste à 0/20 sur le sens, alors que ses coefficients sont justes. Sur la validation, la lecture des coefficients dans des mises en page inédites plafonne. Le levier suivant est la diversité des gabarits d'entraînement, pas la durée d'entraînement.
+- **Statut de la mesure.** Les tests avaient été lus pendant le diagnostic de la v1. La v2 est donc une mesure d'itération, pas une estimation à l'aveugle.
+
+Le reste de cette page décrit la v1.
 
 ## Tâche
 
@@ -70,12 +93,9 @@ Diagnostic hors score officiel : en retirant seulement les balises Markdown, le 
 - Le diagnostic a été établi après lecture des sorties de test. Une v2 réévaluée sur ces tests serait une itération, pas une mesure à l'aveugle.
 - L'effet du mot « linear » n'est pas isolé, faute d'énoncés appariés.
 
-## Prochaine itération (prévue, non exécutée)
+## Prochaine itération
 
-Le protocole est fixé avant exécution dans [diagnostic_sens_contraintes.md](diagnostic_sens_contraintes.md#7-protocole-des-expériences-suivantes-fixé-avant-exécution) :
-
-- E1 : décodage sans pénalité, mesuré sur la validation ;
-- E2 : 3 époques avec un checkpoint par époque, sélection sur la formulation exacte en validation, puis une seule évaluation finale.
+La v2 a été exécutée : voir la section « Itération v2 » ci-dessus et le [rapport E1/E2](rapport_e1_e2.md). La suite proposée, non engagée, porte sur les données : des gabarits d'entraînement couvrant les mises en page manquantes et des sens mixtes, avec un nouveau lot de test rédigé avant l'entraînement.
 
 ## Reproductibilité
 
