@@ -3,6 +3,24 @@
 Journal du projet : décisions prises, raisons, ce qui a été réellement exécuté. 
 Les valeurs exactes de la machine sont dans `runs/computer_state.json`.
 
+## 27 novembre 2026 — E2 : trois époques, sélection sur la validation
+
+Lancé par Marc dans le `.venv` uv : `uv run python -m lp_llm.train --config configs/sft_lora_v2.json --output runs/lora_v2`. 57 pas. La loss de validation vaut 0,0512, 0,0463 puis 0,0542.
+
+Le contrôle de déterminisme est parfait. `epoch_1` est identique bit à bit à `lora_v1`, ce qui valide aussi l'environnement uv. Effet de bord constaté : `save_pretrained` a téléchargé le `config.json` de Qwen dans le cache Hugging Face par défaut (`~/.cache/huggingface`), pas dans `.hf_cache`. C'est sans effet sur les poids, mais l'accès réseau n'est pas épinglé.
+
+Mesures sur la validation, en glouton avec une pénalité de 1,0 :
+
+| Époque | Solutions de référence | Argmax brut du 1er sens (sonde) | Mélange, sens corrects en génération | Formulation exacte |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 14/60 | 41/60 | 12/30 | 5/60 |
+| 2 | 18/60 | 50/60 | 22/30 | 10/60 |
+| 3 | 18/60 | 45/60 | 14/30 | 12/60 |
+
+Le critère amendé retient l'**époque 2**. H1 est confirmée : sur le train, P(`>=`) en mélange passe de 0,54 à 0,998. En validation, le sens culmine à l'époque 2 puis recule, signe d'un début de surapprentissage des gabarits. La formulation exacte en mélange reste à 1/30, car les coefficients des mises en page « par variable » restent mal lus.
+
+L'évaluation finale (base et `epoch_2` sur les deux tests) n'est **pas encore exécutée**. Détails : `reports/diagnostic_sens_contraintes.md`, section E2.
+
 ## 27 novembre 2026 — Environnement verrouillé par uv
 
 En v1, l'interpréteur dépendait du PATH. L'environnement est maintenant verrouillé par uv (0.12.18) :

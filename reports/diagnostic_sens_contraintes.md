@@ -1,6 +1,6 @@
 # Diagnostic — inversion des contraintes `>=` en `<=` après LoRA v1
 
-*Rapport technique, 25 novembre 2026. Statut : diagnostic **exécuté** ; E1 **exécutée** le 26 novembre 2026, E2 **prévue**, protocole fixé avant exécution.*
+*Rapport technique, 25 novembre 2026. Statut : diagnostic **exécuté** ; E1 **exécutée** le 26 novembre 2026, E2 **exécutée** le 27 novembre 2026 (sélection : époque 2), évaluation finale **prévue**, protocole fixé avant exécution.*
 
 ## Résumé
 
@@ -147,6 +147,38 @@ Validation, 60 cas, lots de 8, `runs/lora_v1`. Sorties : `runs/e1_lora_v1_valida
   - *Raison* : E1 a montré que la formulation exacte en mélange vaut 0/30 même quand le sens est juste, à cause des coefficients. Elle ne discrimine presque pas les checkpoints (5/60 en v1). La solution sur la référence (14/60) offre plus de résolution. La sonde mesure directement H1. La formulation exacte reste rapportée, mais ne sélectionne plus. L'amendement a été écrit sans aucun résultat d'E2 et sans nouvelle lecture des tests.
 - **Prédiction** : P(`>=`) au premier sens dépasse 0,9 sur le train et l'argmax brut est correct sur au moins 90 % de la validation à l'époque 2 ou 3. Le risque est le surapprentissage des gabarits du train (H3), à surveiller par l'écart entre train et validation dans la sonde. Ajout du 26 novembre, après E1 : la formulation exacte en mélange de validation restera probablement basse, car les erreurs de coefficients sur les mises en page « par variable » ne dépendent pas de H1.
 - **Évaluation finale, une seule fois** : le checkpoint retenu et le modèle de base, avec le décodage final, sur le test synthétique (80) et le test indépendant (20). Rapport par famille et par géométrie, avec gains et régressions cas par cas.
+
+#### Résultats E2 (exécuté le 27 novembre 2026, validation uniquement)
+
+L'entraînement a tourné dans l'environnement verrouillé par uv, en 3 époques et 57 pas. Les mesures ont été faites en glouton, avec une pénalité de 1,0 et des lots de 8. Sorties : `runs/lora_v2/epoch_{1,2,3}/training.json`, `runs/e2_epoch{k}_validation_rp1.0.json` et `runs/e2_probe_epoch{k}.json` (sonde sur le train et la validation).
+
+**Contrôle de déterminisme : réussi.** Les poids de `epoch_1/adapter_model.safetensors` sont **identiques bit à bit** à ceux de `runs/lora_v1`. Les loss d'entraînement et de validation de l'époque 1 sont exactement égales à celles de la v1. La génération de l'époque 1 reproduit exactement E1 à la pénalité 1,0 (48 / 5 / 14).
+
+| Mesure (validation) | Époque 1 | Époque 2 | Époque 3 |
+| --- | ---: | ---: | ---: |
+| Loss d'entraînement / de validation | 0,0292 / 0,0512 | 0,0018 / **0,0463** | 0,0002 / 0,0542 |
+| JSON conforme | 48/60 | 57/60 | **60/60** |
+| Formulation exacte | 5/60 | 10/60 | **12/60** |
+| **Solution optimale sur la référence** (critère 1) | 14/60 | **18/60** | **18/60** |
+| **Sonde, argmax brut du 1er sens correct** (critère 2) | 41/60 | **50/60** | 45/60 |
+| Sonde, train mélange : P moyenne (min) du 1er `>=` | 0,542 (0,180) | 0,998 (0,984) | 0,998 (0,982) |
+| Sonde, validation mélange : P moyenne (min) du 1er `>=` | 0,353 (0,084) | **0,703** (0,182) | 0,513 (0,008) |
+| Sonde, validation mélange : argmax correct | 11/30 | **20/30** | 15/30 |
+| Génération, mélange : toutes les contraintes au sens de référence | 12/30 | **22/30** | 14/30 |
+| Génération, mélange : formulation exacte | 0/30 | 1/30 | 1/30 |
+| Génération, production : formulation exacte | 5/30 | 9/30 | 11/30 |
+
+**Sélection selon le critère amendé : époque 2.** Elle est à égalité avec l'époque 3 sur le critère 1 (18/60), et l'emporte sur le critère 2 (50 contre 45).
+
+Lecture :
+
+- **H1 confirmée sur le train.** P(`>=`) au premier sens de mélange passe de 0,54 à 0,998, et le minimum de 0,18 à 0,98. Le sous-apprentissage de la v1 était réel, et une époque de plus suffit à le corriger.
+- **La généralisation du sens culmine à l'époque 2, puis recule.** En validation, P(`>=`) monte de 0,35 à 0,70, puis retombe à 0,51 à l'époque 3, avec un minimum à 0,008. Les générations suivent la même courbe : 12, 22, puis 14/30. La loss de validation est minimale à l'époque 2, elle aussi. C'est le signe d'un début de surapprentissage des gabarits du train (H3), alors que la loss d'entraînement tend vers 0.
+- **Prédiction pré-enregistrée partiellement réfutée.** P > 0,9 sur le train est atteint. En revanche, l'argmax brut correct sur au moins 90 % de la validation ne l'est pas : 83 % au mieux (50/60), et 67 % seulement en mélange (20/30).
+- **La prédiction ajoutée après E1 est confirmée.** La formulation exacte de mélange reste à 0–1/30 même quand le sens est juste (22/30), car les coefficients des gabarits « par variable » restent mal extraits. Par gabarit, à l'époque 2 : `mixing_garden_requirement_note_001` 0/15, `mixing_potting_reverse_invoice_001` 1/15, `production_packaging_capacity_memo_001` 0/15, `production_fabric_orders_by_limit_001` 9/15.
+- **Bilan.** Entraîner plus longtemps corrige H1 et apporte un gain modeste en validation (14 → 18 solutions de référence). Le plafond vient maintenant de la lecture des coefficients sur des mises en page inédites, pas du sens. Le levier suivant est la diversité des gabarits d'entraînement.
+
+**Évaluation finale : pas encore exécutée.** Le checkpoint retenu (`runs/lora_v2/epoch_2`), le décodage (glouton, pénalité 1,0, lots de 8 pour le synthétique et de 1 pour l'indépendant), la consigne et le vérificateur sont figés à ce stade.
 
 ### Ce qui reste hors protocole
 
