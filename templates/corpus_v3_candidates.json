@@ -1,0 +1,1795 @@
+[
+  {
+    "template_id": "v3_press_limits_001",
+    "lineage_id": "v3_press_limits",
+    "family": "production",
+    "constraint_count": 2,
+    "layout": "header",
+    "text": "The print shop logs the following resource use per roll. Set x1 to rolls of poster stock and x2 to rolls of card stock. Maximize margin at EUR {objective_x1} and EUR {objective_x2} per roll, respectively.\nResource | Poster | Card | Total cap\nPress time (min) | {constraint_1_x1} | {constraint_1_x2} | {rhs_1}\nInk (mL) | {constraint_2_x1} | {constraint_2_x2} | {rhs_2}\n\nBoth decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "poster stock",
+        "unit": "roll"
+      },
+      {
+        "name": "x2",
+        "meaning": "card stock",
+        "unit": "roll"
+      }
+    ],
+    "objective": {
+      "meaning": "total earnings",
+      "sense": "max",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/roll",
+        "EUR/roll"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "Press time",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "min/roll",
+          "min/roll"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "min"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "Ink",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "mL/roll",
+          "mL/roll"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "mL"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_filter_thresholds_001",
+    "lineage_id": "v3_filter_thresholds",
+    "family": "mixing",
+    "constraint_count": 3,
+    "layout": "header",
+    "text": "Choose x1 kg of ceramic media and x2 kg of carbon media to minimize the bill at EUR {objective_x1} and EUR {objective_x2} per kg respectively. Contributions in the media columns are per kg.\nMeasure | Ceramic | Carbon | At least in blend\nFine capture (points) | {constraint_1_x1} | {constraint_1_x2} | {rhs_1}\nOdor removal (points) | {constraint_2_x1} | {constraint_2_x2} | {rhs_2}\nLife rating (points) | {constraint_3_x1} | {constraint_3_x2} | {rhs_3}\n\nBoth decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "ceramic media",
+        "unit": "kg"
+      },
+      {
+        "name": "x2",
+        "meaning": "carbon media",
+        "unit": "kg"
+      }
+    ],
+    "objective": {
+      "meaning": "total cost",
+      "sense": "min",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/kg",
+        "EUR/kg"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2,
+      3
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "Fine capture",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "points/kg",
+          "points/kg"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "points"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "Odor removal",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "points/kg",
+          "points/kg"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "points"
+      },
+      {
+        "position": 3,
+        "reference_constraint_index": 2,
+        "meaning": "Life rating",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_3_x1",
+          "constraint_3_x2"
+        ],
+        "coefficient_units": [
+          "points/kg",
+          "points/kg"
+        ],
+        "rhs_field": "rhs_3",
+        "rhs_unit": "points"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_dye_batches_001",
+    "lineage_id": "v3_dye_batches",
+    "family": "production",
+    "constraint_count": 3,
+    "layout": "by_variable",
+    "text": "Quantities x1 and x2 are batches of violet and amber dye respectively. The violet recipe lists {constraint_1_x1} kg of mordant, {constraint_2_x1} L of dye liquor, {constraint_3_x1} min of vat time and EUR {objective_x1} margin per batch. The amber recipe lists {constraint_1_x2} kg of mordant, {constraint_2_x2} L of dye liquor, {constraint_3_x2} min of vat time and EUR {objective_x2} margin per batch. Available amounts are {rhs_1} kg of mordant, {rhs_2} L of dye liquor and {rhs_3} min of vat time. Maximize total margin. Both decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "violet dye",
+        "unit": "batch"
+      },
+      {
+        "name": "x2",
+        "meaning": "amber dye",
+        "unit": "batch"
+      }
+    ],
+    "objective": {
+      "meaning": "total earnings",
+      "sense": "max",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/batch",
+        "EUR/batch"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2,
+      3
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "mordant",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "kg/batch",
+          "kg/batch"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "kg"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "dye liquor",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "L/batch",
+          "L/batch"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "L"
+      },
+      {
+        "position": 3,
+        "reference_constraint_index": 2,
+        "meaning": "vat time",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_3_x1",
+          "constraint_3_x2"
+        ],
+        "coefficient_units": [
+          "min/batch",
+          "min/batch"
+        ],
+        "rhs_field": "rhs_3",
+        "rhs_unit": "min"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27",
+      "revised": "2026-11-27, relecture : mise en page, ambiguïté ou recouvrement avec le test indépendant"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_translation_quotes_001",
+    "lineage_id": "v3_translation_quotes",
+    "family": "mixing",
+    "constraint_count": 2,
+    "layout": "by_variable",
+    "text": "The studio quote (x1 hours) lists EUR {objective_x1} per hour, {constraint_1_x1} pages translated and {constraint_2_x1} pages proofread per hour. The freelancer quote (x2 hours) lists EUR {objective_x2} per hour, {constraint_1_x2} translated pages and {constraint_2_x2} proofread pages per hour. The editor needs at least {rhs_1} pages of translation and {rhs_2} pages of proofreading. Minimize the cost. Both decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "studio time",
+        "unit": "h"
+      },
+      {
+        "name": "x2",
+        "meaning": "freelance time",
+        "unit": "h"
+      }
+    ],
+    "objective": {
+      "meaning": "total cost",
+      "sense": "min",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/h",
+        "EUR/h"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "translated copy",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "pages/h",
+          "pages/h"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "pages"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "proofreading",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "pages/h",
+          "pages/h"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "pages"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_pump_hours_001",
+    "lineage_id": "v3_pump_hours",
+    "family": "production",
+    "constraint_count": 3,
+    "layout": "reverse",
+    "text": "Schedule the well pump for x2 hours and the river pump for x1 hours. For well and river respectively, an hour draws {constraint_1_x2} and {constraint_1_x1} kWh, {constraint_2_x2} and {constraint_2_x1} L of coolant, and {constraint_3_x2} and {constraint_3_x1} min of operator time. The day's allowances are {rhs_1} kWh, {rhs_2} L and {rhs_3} min respectively. Maximize receipts at EUR {objective_x2} per well hour and EUR {objective_x1} per river hour. Both decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "river pump",
+        "unit": "h"
+      },
+      {
+        "name": "x2",
+        "meaning": "well pump",
+        "unit": "h"
+      }
+    ],
+    "objective": {
+      "meaning": "total earnings",
+      "sense": "max",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/h",
+        "EUR/h"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2,
+      3
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "power",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "kWh/h",
+          "kWh/h"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "kWh"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "coolant",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "L/h",
+          "L/h"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "L"
+      },
+      {
+        "position": 3,
+        "reference_constraint_index": 2,
+        "meaning": "operator time",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_3_x1",
+          "constraint_3_x2"
+        ],
+        "coefficient_units": [
+          "min/h",
+          "min/h"
+        ],
+        "rhs_field": "rhs_3",
+        "rhs_unit": "min"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_bird_counts_001",
+    "lineage_id": "v3_bird_counts",
+    "family": "mixing",
+    "constraint_count": 2,
+    "layout": "reverse",
+    "text": "Let x2 be marsh patrol hours and x1 ridge patrol hours. Marsh patrol returns {constraint_1_x2} visual records and {constraint_2_x2} acoustic records per hour. Ridge patrol returns {constraint_1_x1} visual records and {constraint_2_x1} acoustic records per hour. The survey requires at least {rhs_1} visual and {rhs_2} acoustic records. Hourly rates are EUR {objective_x2} at the marsh and EUR {objective_x1} at the ridge. Minimize the survey bill. Both decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "ridge patrol",
+        "unit": "h"
+      },
+      {
+        "name": "x2",
+        "meaning": "marsh patrol",
+        "unit": "h"
+      }
+    ],
+    "objective": {
+      "meaning": "total cost",
+      "sense": "min",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/h",
+        "EUR/h"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "visual records",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "records/h",
+          "records/h"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "records"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "acoustic records",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "records/h",
+          "records/h"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "records"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_loom_minutes_001",
+    "lineage_id": "v3_loom_minutes",
+    "family": "production",
+    "constraint_count": 2,
+    "layout": "costs",
+    "text": "The mill earns EUR {objective_x1} per metre of linen and EUR {objective_x2} per metre of wool. A linen metre costs the loom {constraint_1_x1} min and the rinse tank {constraint_2_x1} L of water. A wool metre costs the loom {constraint_1_x2} min and the rinse tank {constraint_2_x2} L. There are {rhs_1} min on the loom and {rhs_2} L in the tank. Plan x1 metres of linen and x2 metres of wool to maximize earnings. Both decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "linen fabric",
+        "unit": "m"
+      },
+      {
+        "name": "x2",
+        "meaning": "wool fabric",
+        "unit": "m"
+      }
+    ],
+    "objective": {
+      "meaning": "total earnings",
+      "sense": "max",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/m",
+        "EUR/m"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "loom time",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "min/m",
+          "min/m"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "min"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "rinse water",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "L/m",
+          "L/m"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "L"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_enzyme_draw_001",
+    "lineage_id": "v3_enzyme_draw",
+    "family": "mixing",
+    "constraint_count": 3,
+    "layout": "costs",
+    "text": "An hour of wet processing costs the enzyme reservoir {constraint_2_x1} mL and delivers {constraint_1_x1} work credits and {constraint_3_x1} stability credits. An hour of dry processing costs the reservoir {constraint_2_x2} mL and delivers {constraint_1_x2} work credits and {constraint_3_x2} stability credits. The commissioning test requires at least {rhs_1} work credits, a minimum enzyme draw of {rhs_2} mL to verify the feed system, and at least {rhs_3} stability credits. Minimize the bill at EUR {objective_x1} per wet hour (x1) and EUR {objective_x2} per dry hour (x2). Both decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "wet processing",
+        "unit": "h"
+      },
+      {
+        "name": "x2",
+        "meaning": "dry processing",
+        "unit": "h"
+      }
+    ],
+    "objective": {
+      "meaning": "total cost",
+      "sense": "min",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/h",
+        "EUR/h"
+      ]
+    },
+    "constraint_order_in_text": [
+      2,
+      1,
+      3
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "work",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "credits/h",
+          "credits/h"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "credits"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "enzyme draw",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "mL/h",
+          "mL/h"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "mL"
+      },
+      {
+        "position": 3,
+        "reference_constraint_index": 2,
+        "meaning": "stability",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_3_x1",
+          "constraint_3_x2"
+        ],
+        "coefficient_units": [
+          "credits/h",
+          "credits/h"
+        ],
+        "rhs_field": "rhs_3",
+        "rhs_unit": "credits"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_kiln_quota_001",
+    "lineage_id": "v3_kiln_quota",
+    "family": "production",
+    "constraint_count": 2,
+    "layout": "mixed",
+    "text": "The kiln schedule must meet a dispatch floor of {rhs_1} points. A tray of stoneware earns {constraint_1_x1} points and takes {constraint_2_x1} min to fire. A tray of earthenware earns {constraint_1_x2} points and takes {constraint_2_x2} min. At most {rhs_2} firing minutes fit the shift. Choose x1 trays of stoneware and x2 trays of earthenware to maximize margin, EUR {objective_x1} and {objective_x2} per tray respectively. Both decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "stoneware",
+        "unit": "tray"
+      },
+      {
+        "name": "x2",
+        "meaning": "earthenware",
+        "unit": "tray"
+      }
+    ],
+    "objective": {
+      "meaning": "total earnings",
+      "sense": "max",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/tray",
+        "EUR/tray"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "dispatch",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "points/tray",
+          "points/tray"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "points"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "firing",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "min/tray",
+          "min/tray"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "min"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_thread_orders_001",
+    "lineage_id": "v3_thread_orders",
+    "family": "production",
+    "constraint_count": 2,
+    "layout": "mixed",
+    "text": "The rope maker has {rhs_1} min on the twister and an order requiring at least {rhs_2} credits. A metre of cotton cord (x1) takes {constraint_1_x1} min and earns {constraint_2_x1} order credits. A metre of hemp cord (x2) takes {constraint_1_x2} min and earns {constraint_2_x2} order credits. Maximize margin at EUR {objective_x1} and EUR {objective_x2} per metre, respectively. Both decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "cotton cord",
+        "unit": "m"
+      },
+      {
+        "name": "x2",
+        "meaning": "hemp cord",
+        "unit": "m"
+      }
+    ],
+    "objective": {
+      "meaning": "total earnings",
+      "sense": "max",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/m",
+        "EUR/m"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "twisting time",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "min/m",
+          "min/m"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "min"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "order credits",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "credits/m",
+          "credits/m"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "credits"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_feed_blend_001",
+    "lineage_id": "v3_feed_blend",
+    "family": "mixing",
+    "constraint_count": 2,
+    "layout": "mixed",
+    "text": "Allow at most {rhs_1} g of soluble sugar in the blend and supply at least {rhs_2} g of fibre. Each kg of alfalfa (x1) contributes {constraint_1_x1} g of sugar and {constraint_2_x1} g of fibre. Each kg of beet pulp (x2) contributes {constraint_1_x2} g of sugar and {constraint_2_x2} g of fibre. Minimize the bill at EUR {objective_x1} and EUR {objective_x2} per kg respectively. Both decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "alfalfa",
+        "unit": "kg"
+      },
+      {
+        "name": "x2",
+        "meaning": "beet pulp",
+        "unit": "kg"
+      }
+    ],
+    "objective": {
+      "meaning": "total cost",
+      "sense": "min",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/kg",
+        "EUR/kg"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "soluble sugar",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "g/kg",
+          "g/kg"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "g"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "fibre",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "g/kg",
+          "g/kg"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "g"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27",
+      "revised": "2026-11-27, relecture : mise en page, ambiguïté ou recouvrement avec le test indépendant"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_pallet_booking_001",
+    "lineage_id": "v3_pallet_booking",
+    "family": "mixing",
+    "constraint_count": 2,
+    "layout": "mixed",
+    "text": "Book x1 hours in the morning and x2 at night, at rates of EUR {objective_x1} and EUR {objective_x2} per hour respectively. The warehouse needs {rhs_1} load credits or more. Each morning hour counts for {constraint_1_x1} credits and uses {constraint_2_x1} min of staff time. Each night hour counts for {constraint_1_x2} credits and uses {constraint_2_x2} min. Staff time tops out at {rhs_2} min. Minimize the booking fee. Both decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "morning dock",
+        "unit": "h"
+      },
+      {
+        "name": "x2",
+        "meaning": "night dock",
+        "unit": "h"
+      }
+    ],
+    "objective": {
+      "meaning": "total cost",
+      "sense": "min",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/h",
+        "EUR/h"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "load credits",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "credits/h",
+          "credits/h"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "credits"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "staff time",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "min/h",
+          "min/h"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "min"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_adhesive_release_001",
+    "lineage_id": "v3_adhesive_release",
+    "family": "production",
+    "constraint_count": 3,
+    "layout": "mixed",
+    "text": "A coatings line splits its shift between clear adhesive (x1 litres) and opaque adhesive (x2 litres), with margins of EUR {objective_x1} and EUR {objective_x2} per litre. Maximize the total margin. The shift plan gives per-litre figures and one rule per row.\nRow | Clear | Opaque | Rule for the shift\nMixing time (min) | {constraint_1_x1} | {constraint_1_x2} | up to {rhs_1}\nBond yield (points) | {constraint_2_x1} | {constraint_2_x2} | at least {rhs_2}\nWash water (L) | {constraint_3_x1} | {constraint_3_x2} | up to {rhs_3}\n\nLitres are continuous and cannot be negative.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "clear adhesive",
+        "unit": "L"
+      },
+      {
+        "name": "x2",
+        "meaning": "opaque adhesive",
+        "unit": "L"
+      }
+    ],
+    "objective": {
+      "meaning": "sales margin",
+      "sense": "max",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/L",
+        "EUR/L"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2,
+      3
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "mixing time",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "min/L",
+          "min/L"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "min"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "bond yield",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "points/L",
+          "points/L"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "points"
+      },
+      {
+        "position": 3,
+        "reference_constraint_index": 2,
+        "meaning": "wash water",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_3_x1",
+          "constraint_3_x2"
+        ],
+        "coefficient_units": [
+          "L/L",
+          "L/L"
+        ],
+        "rhs_field": "rhs_3",
+        "rhs_unit": "L"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27",
+      "revised": "2026-11-27, relecture : mise en page, ambiguïté ou recouvrement avec le test indépendant"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_display_slots_001",
+    "lineage_id": "v3_display_slots",
+    "family": "production",
+    "constraint_count": 3,
+    "layout": "mixed",
+    "text": "A museum assigns gallery hours to the wall exhibit (x1) and the central exhibit (x2). Each hour brings EUR {objective_x1} of ticket revenue for the wall exhibit and EUR {objective_x2} for the central exhibit; revenue should be maximized. Figures per hour of opening:\nExhibit | Visitor reach (points) | Attendant time (min) | School access (points)\nWall | {constraint_1_x1} | {constraint_2_x1} | {constraint_3_x1}\nCentral | {constraint_1_x2} | {constraint_2_x2} | {constraint_3_x2}\nWeekly total | at least {rhs_1} | at most {rhs_2} | at least {rhs_3}\n\nHours are continuous and nonnegative.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "wall exhibit",
+        "unit": "h"
+      },
+      {
+        "name": "x2",
+        "meaning": "central exhibit",
+        "unit": "h"
+      }
+    ],
+    "objective": {
+      "meaning": "ticket revenue",
+      "sense": "max",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/h",
+        "EUR/h"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2,
+      3
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "visitor reach",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "points/h",
+          "points/h"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "points"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "attendant time",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "min/h",
+          "min/h"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "min"
+      },
+      {
+        "position": 3,
+        "reference_constraint_index": 2,
+        "meaning": "school access",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_3_x1",
+          "constraint_3_x2"
+        ],
+        "coefficient_units": [
+          "points/h",
+          "points/h"
+        ],
+        "rhs_field": "rhs_3",
+        "rhs_unit": "points"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27",
+      "revised": "2026-11-27, relecture : mise en page, ambiguïté ou recouvrement avec le test indépendant"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_mosquito_survey_001",
+    "lineage_id": "v3_mosquito_survey",
+    "family": "mixing",
+    "constraint_count": 3,
+    "layout": "mixed",
+    "text": "Field hours are split between bank patrols (x1) and meadow patrols (x2), billed at EUR {objective_x1} and EUR {objective_x2} per hour. The study wants the cheapest schedule. Season targets come first, then the yield of one patrol hour.\nItem | Season target | Bank patrol | Meadow patrol\nSamples (vials) | {rhs_1} or more | {constraint_1_x1} | {constraint_1_x2}\nBattery draw (Wh) | no more than {rhs_2} | {constraint_2_x1} | {constraint_2_x2}\nObservations (records) | {rhs_3} or more | {constraint_3_x1} | {constraint_3_x2}\n\nPatrol hours are continuous and nonnegative.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "bank patrol",
+        "unit": "h"
+      },
+      {
+        "name": "x2",
+        "meaning": "meadow patrol",
+        "unit": "h"
+      }
+    ],
+    "objective": {
+      "meaning": "fieldwork cost",
+      "sense": "min",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/h",
+        "EUR/h"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2,
+      3
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "samples",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "vials/h",
+          "vials/h"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "vials"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "battery draw",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "Wh/h",
+          "Wh/h"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "Wh"
+      },
+      {
+        "position": 3,
+        "reference_constraint_index": 2,
+        "meaning": "observations",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_3_x1",
+          "constraint_3_x2"
+        ],
+        "coefficient_units": [
+          "records/h",
+          "records/h"
+        ],
+        "rhs_field": "rhs_3",
+        "rhs_unit": "records"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27",
+      "revised": "2026-11-27, relecture : mise en page, ambiguïté ou recouvrement avec le test indépendant"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_boiler_cofiring_001",
+    "lineage_id": "v3_boiler_cofiring",
+    "family": "mixing",
+    "constraint_count": 3,
+    "layout": "mixed",
+    "text": "Fuel order for the boiler: clean chips (x1 kg) at EUR {objective_x1} per kg and pellets (x2 kg) at EUR {objective_x2} per kg. Choose the least expensive order that respects the firing limits below (figures per kg of fuel).\n- Residue: {constraint_1_x1} g from chips, {constraint_1_x2} g from pellets; the grate tolerates {rhs_1} g at most.\n- Heat: {constraint_2_x1} MJ from chips, {constraint_2_x2} MJ from pellets; the run needs {rhs_2} MJ at minimum.\n- Feed time: {constraint_3_x1} min for chips, {constraint_3_x2} min for pellets; the auger is capped at {rhs_3} min.\nFuel amounts are continuous and nonnegative.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "clean chips",
+        "unit": "kg"
+      },
+      {
+        "name": "x2",
+        "meaning": "pellets",
+        "unit": "kg"
+      }
+    ],
+    "objective": {
+      "meaning": "fuel cost",
+      "sense": "min",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/kg",
+        "EUR/kg"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2,
+      3
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "residue",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "g/kg",
+          "g/kg"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "g"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "heat",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "MJ/kg",
+          "MJ/kg"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "MJ"
+      },
+      {
+        "position": 3,
+        "reference_constraint_index": 2,
+        "meaning": "feed time",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_3_x1",
+          "constraint_3_x2"
+        ],
+        "coefficient_units": [
+          "min/kg",
+          "min/kg"
+        ],
+        "rhs_field": "rhs_3",
+        "rhs_unit": "min"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27",
+      "revised": "2026-11-27, relecture : mise en page, ambiguïté ou recouvrement avec le test indépendant"
+    },
+    "split": "train"
+  },
+  {
+    "template_id": "v3_relay_service_001",
+    "lineage_id": "v3_relay_service",
+    "family": "production",
+    "constraint_count": 2,
+    "layout": "mixed",
+    "text": "The communication contract calls for {rhs_1} messages or more without consuming beyond {rhs_2} kWh. An hour at the hill relay sends {constraint_1_x1} messages, consumes {constraint_2_x1} kWh and yields EUR {objective_x1} in revenue. An hour at the lake relay sends {constraint_1_x2} messages, consumes {constraint_2_x2} kWh and yields EUR {objective_x2}. Maximize revenue with the hill hours at x1 and lake hours at x2. Both decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "hill relay",
+        "unit": "h"
+      },
+      {
+        "name": "x2",
+        "meaning": "lake relay",
+        "unit": "h"
+      }
+    ],
+    "objective": {
+      "meaning": "total earnings",
+      "sense": "max",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/h",
+        "EUR/h"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "messages",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "messages/h",
+          "messages/h"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "messages"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "electricity",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "kWh/h",
+          "kWh/h"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "kWh"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27"
+    },
+    "split": "validation"
+  },
+  {
+    "template_id": "v3_water_sampling_001",
+    "lineage_id": "v3_water_sampling",
+    "family": "mixing",
+    "constraint_count": 2,
+    "layout": "mixed",
+    "text": "Use x2 for shore survey time and x1 for boat survey time, in hours. Per hour, the shore route needs {constraint_1_x2} lab minutes and yields {constraint_2_x2} vials, while the boat route needs {constraint_1_x1} lab minutes and yields {constraint_2_x1} vials. The lab can provide no more than {rhs_1} min. Collect at least {rhs_2} vials and minimize the total charge of EUR {objective_x2} per shore hour and EUR {objective_x1} per boat hour. Both decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "boat survey",
+        "unit": "h"
+      },
+      {
+        "name": "x2",
+        "meaning": "shore survey",
+        "unit": "h"
+      }
+    ],
+    "objective": {
+      "meaning": "total cost",
+      "sense": "min",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/h",
+        "EUR/h"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "lab time",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "min/h",
+          "min/h"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "min"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "sample yield",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "vials/h",
+          "vials/h"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "vials"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27"
+    },
+    "split": "validation"
+  },
+  {
+    "template_id": "v3_milling_dispatch_001",
+    "lineage_id": "v3_milling_dispatch",
+    "family": "production",
+    "constraint_count": 3,
+    "layout": "mixed",
+    "text": "A mill has {rhs_1} min of roller time and {rhs_3} L of sack capacity. It must also earn at least {rhs_2} delivery credits. Every kg of soft flour (x1) uses {constraint_1_x1} roller minutes, earns {constraint_2_x1} delivery credits and occupies {constraint_3_x1} L. Every kg of strong flour (x2) uses {constraint_1_x2} roller minutes, earns {constraint_2_x2} delivery credits and occupies {constraint_3_x2} L. Maximize total earnings at EUR {objective_x1} and EUR {objective_x2} per kg respectively. Both decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "soft flour",
+        "unit": "kg"
+      },
+      {
+        "name": "x2",
+        "meaning": "strong flour",
+        "unit": "kg"
+      }
+    ],
+    "objective": {
+      "meaning": "total earnings",
+      "sense": "max",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/kg",
+        "EUR/kg"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      3,
+      2
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "roller time",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "min/kg",
+          "min/kg"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "min"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "contract delivery",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "credits/kg",
+          "credits/kg"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "credits"
+      },
+      {
+        "position": 3,
+        "reference_constraint_index": 2,
+        "meaning": "sack capacity",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_3_x1",
+          "constraint_3_x2"
+        ],
+        "coefficient_units": [
+          "L/kg",
+          "L/kg"
+        ],
+        "rhs_field": "rhs_3",
+        "rhs_unit": "L"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27"
+    },
+    "split": "validation"
+  },
+  {
+    "template_id": "v3_lamp_calibration_001",
+    "lineage_id": "v3_lamp_calibration",
+    "family": "mixing",
+    "constraint_count": 3,
+    "layout": "mixed",
+    "text": "A calibration run requires at least {rhs_1} surface exposure points and {rhs_2} edge exposure points. It has a cooling water allotment of {rhs_3} L. In an hour the desk lamp gives {constraint_1_x1} surface points and {constraint_2_x1} edge points and costs the cooler {constraint_3_x1} L. The inspection lamp gives {constraint_1_x2} surface points and {constraint_2_x2} edge points and costs it {constraint_3_x2} L in an hour. Set x1 to desk lamp hours and x2 to inspection lamp hours. Minimize the bill at EUR {objective_x1} and EUR {objective_x2} per hour respectively. Both decision quantities may take any nonnegative real value.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "desk lamp",
+        "unit": "h"
+      },
+      {
+        "name": "x2",
+        "meaning": "inspection lamp",
+        "unit": "h"
+      }
+    ],
+    "objective": {
+      "meaning": "total cost",
+      "sense": "min",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/h",
+        "EUR/h"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2,
+      3
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "surface exposure",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "points/h",
+          "points/h"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "points"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "edge exposure",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "points/h",
+          "points/h"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "points"
+      },
+      {
+        "position": 3,
+        "reference_constraint_index": 2,
+        "meaning": "cooling water",
+        "sense": "<=",
+        "coefficient_fields": [
+          "constraint_3_x1",
+          "constraint_3_x2"
+        ],
+        "coefficient_units": [
+          "L/h",
+          "L/h"
+        ],
+        "rhs_field": "rhs_3",
+        "rhs_unit": "L"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Codex",
+      "date": "2026-11-27"
+    },
+    "split": "validation"
+  },
+  {
+    "template_id": "v3_mortar_spec_001",
+    "lineage_id": "v3_mortar_spec",
+    "family": "mixing",
+    "constraint_count": 2,
+    "layout": "header",
+    "text": "A restorer buys lime putty (x1, in kg) and brick dust (x2, in kg) for a repair mortar. Lime putty costs EUR {objective_x1} per kg and brick dust EUR {objective_x2} per kg, and the purchase should be as cheap as possible. The specification sheet lists what one kg of each material adds to the batch.\nProperty | Lime putty | Brick dust | Lowest acceptable total\nWorkability (points) | {constraint_1_x1} | {constraint_1_x2} | {rhs_1}\nSet strength (points) | {constraint_2_x1} | {constraint_2_x2} | {rhs_2}\n\nBoth amounts are continuous and nonnegative.",
+    "variables": [
+      {
+        "name": "x1",
+        "meaning": "lime putty",
+        "unit": "kg"
+      },
+      {
+        "name": "x2",
+        "meaning": "brick dust",
+        "unit": "kg"
+      }
+    ],
+    "objective": {
+      "meaning": "total cost",
+      "sense": "min",
+      "unit": "EUR",
+      "coefficient_fields": [
+        "objective_x1",
+        "objective_x2"
+      ],
+      "coefficient_units": [
+        "EUR/kg",
+        "EUR/kg"
+      ]
+    },
+    "constraint_order_in_text": [
+      1,
+      2
+    ],
+    "constraint_mapping": [
+      {
+        "position": 1,
+        "reference_constraint_index": 0,
+        "meaning": "Workability",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_1_x1",
+          "constraint_1_x2"
+        ],
+        "coefficient_units": [
+          "points/kg",
+          "points/kg"
+        ],
+        "rhs_field": "rhs_1",
+        "rhs_unit": "points"
+      },
+      {
+        "position": 2,
+        "reference_constraint_index": 1,
+        "meaning": "Set strength",
+        "sense": ">=",
+        "coefficient_fields": [
+          "constraint_2_x1",
+          "constraint_2_x2"
+        ],
+        "coefficient_units": [
+          "points/kg",
+          "points/kg"
+        ],
+        "rhs_field": "rhs_2",
+        "rhs_unit": "points"
+      }
+    ],
+    "status": "accepted",
+    "provenance": {
+      "author": "Claude",
+      "date": "2026-11-27"
+    },
+    "split": "validation"
+  }
+]

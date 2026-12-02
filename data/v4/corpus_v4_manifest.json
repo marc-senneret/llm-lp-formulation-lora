@@ -1,0 +1,438 @@
+{
+  "preview": false,
+  "python": "3.13.5",
+  "scipy": "1.16.1",
+  "input_sha256_utf8_lf": {
+    "templates/accepted.json": "c9cb684445b3be04fa7f07ca9bd4a90537bcbec34be251b4213d4bd0f7b2d826",
+    "configs/corpus_v4.json": "6449e4be3c9a4b5bd1d9006d00425903b4ef08ca11c09cf0f4cd770a03d59f9f",
+    "configs/generate_v1.json": "6e045f9492fb2bf69ae42a045156c535096821dd4e63ec9aa35f8cbe37d6860c",
+    "data/v3_blind.jsonl": "d11beac35be7e6c6f05d9214628f535520776591d4242bef9c9cd2eaefe7c36c",
+    "templates/corpus_v3_candidates.json": "2ba5d10e0a2007e9964c00988b7e6e6f2a1d746382bd164e3ce0528f703740c7",
+    "templates/corpus_v4.json": "8fe11810ec7cd4573aec7ebddcf1156a21880df022a767c496c3feca82938be1",
+    "data/v3/corpus_v3_manifest.json": "06e178bdf7a1f17c78ba990a3c41daa37d34967d5242a3f6db7435b67e519de9",
+    "data/v3/train.jsonl": "2799c15b29ef78115393d636959ad5ebc3b1d23dbd18fbe3f01803c4ec0b3497",
+    "data/v3/validation.jsonl": "bc3086289969d37d9e6eb001d857ba2e5d311728f67f134f21a49aca172774f6",
+    "data/human_test.jsonl": "9d3ddd8e2d3fd240fa1499991c7b6fa1bbe6155640aea221cd02039ffcc6b5ea",
+    "data/test.jsonl": "7a35640ea10e5d5b02f60d585f50ced641492191c73b7ad1c30e6b5f680908cf"
+  },
+  "template_assignments": [
+    {
+      "template_id": "production_by_product_002",
+      "lineage_id": "production_by_product",
+      "split": "train"
+    },
+    {
+      "template_id": "production_tank_dispatch_table_001",
+      "lineage_id": "tank_dispatch_table",
+      "split": "train"
+    },
+    {
+      "template_id": "production_packaging_capacity_memo_001",
+      "lineage_id": "packaging_capacity_memo",
+      "split": "validation"
+    },
+    {
+      "template_id": "production_cord_interleaved_001",
+      "lineage_id": "cord_interleaved",
+      "split": "test"
+    },
+    {
+      "template_id": "production_tile_process_steps_001",
+      "lineage_id": "tile_process_steps",
+      "split": "train"
+    },
+    {
+      "template_id": "production_metal_vector_cards_001",
+      "lineage_id": "metal_vector_cards",
+      "split": "train"
+    },
+    {
+      "template_id": "production_fabric_orders_by_limit_001",
+      "lineage_id": "fabric_orders_by_limit",
+      "split": "validation"
+    },
+    {
+      "template_id": "production_soap_auditor_side_by_side_001",
+      "lineage_id": "soap_auditor_side_by_side",
+      "split": "test"
+    },
+    {
+      "template_id": "mixing_by_requirement_002",
+      "lineage_id": "mixing_by_requirement",
+      "split": "train"
+    },
+    {
+      "template_id": "mixing_cleaner_catalog_cards_001",
+      "lineage_id": "cleaner_catalog_cards",
+      "split": "train"
+    },
+    {
+      "template_id": "mixing_garden_requirement_note_001",
+      "lineage_id": "garden_requirement_note",
+      "split": "validation"
+    },
+    {
+      "template_id": "mixing_coating_comparison_sheet_001",
+      "lineage_id": "coating_comparison_sheet",
+      "split": "test"
+    },
+    {
+      "template_id": "mixing_salt_bid_comparison_001",
+      "lineage_id": "salt_bid_comparison",
+      "split": "train"
+    },
+    {
+      "template_id": "mixing_beverage_deficits_001",
+      "lineage_id": "beverage_deficits",
+      "split": "train"
+    },
+    {
+      "template_id": "mixing_potting_reverse_invoice_001",
+      "lineage_id": "potting_reverse_invoice",
+      "split": "validation"
+    },
+    {
+      "template_id": "mixing_ink_restock_tuples_001",
+      "lineage_id": "ink_restock_tuples",
+      "split": "test"
+    },
+    {
+      "template_id": "v3_press_limits_001",
+      "lineage_id": "v3_press_limits",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_filter_thresholds_001",
+      "lineage_id": "v3_filter_thresholds",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_dye_batches_001",
+      "lineage_id": "v3_dye_batches",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_translation_quotes_001",
+      "lineage_id": "v3_translation_quotes",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_pump_hours_001",
+      "lineage_id": "v3_pump_hours",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_bird_counts_001",
+      "lineage_id": "v3_bird_counts",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_loom_minutes_001",
+      "lineage_id": "v3_loom_minutes",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_enzyme_draw_001",
+      "lineage_id": "v3_enzyme_draw",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_kiln_quota_001",
+      "lineage_id": "v3_kiln_quota",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_thread_orders_001",
+      "lineage_id": "v3_thread_orders",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_feed_blend_001",
+      "lineage_id": "v3_feed_blend",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_pallet_booking_001",
+      "lineage_id": "v3_pallet_booking",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_adhesive_release_001",
+      "lineage_id": "v3_adhesive_release",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_display_slots_001",
+      "lineage_id": "v3_display_slots",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_mosquito_survey_001",
+      "lineage_id": "v3_mosquito_survey",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_boiler_cofiring_001",
+      "lineage_id": "v3_boiler_cofiring",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_relay_service_001",
+      "lineage_id": "v3_relay_service",
+      "split": "validation"
+    },
+    {
+      "template_id": "v3_water_sampling_001",
+      "lineage_id": "v3_water_sampling",
+      "split": "validation"
+    },
+    {
+      "template_id": "v3_milling_dispatch_001",
+      "lineage_id": "v3_milling_dispatch",
+      "split": "validation"
+    },
+    {
+      "template_id": "v3_lamp_calibration_001",
+      "lineage_id": "v3_lamp_calibration",
+      "split": "validation"
+    },
+    {
+      "template_id": "v3_mortar_spec_001",
+      "lineage_id": "v3_mortar_spec",
+      "split": "validation"
+    },
+    {
+      "template_id": "v4_kiln_ledger_001",
+      "lineage_id": "v4_kiln_ledger",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_glass_log_001",
+      "lineage_id": "v4_glass_log",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_wax_line_001",
+      "lineage_id": "v4_wax_line",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_sign_card_001",
+      "lineage_id": "v4_sign_card",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_badge_lane_001",
+      "lineage_id": "v4_badge_lane",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_pottery_limits_001",
+      "lineage_id": "v4_pottery_limits",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_stage_matrix_001",
+      "lineage_id": "v4_stage_matrix",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_fibre_cards_001",
+      "lineage_id": "v4_fibre_cards",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_mineral_sheet_001",
+      "lineage_id": "v4_mineral_sheet",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_seed_score_001",
+      "lineage_id": "v4_seed_score",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_stone_spec_001",
+      "lineage_id": "v4_stone_spec",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_tea_orders_001",
+      "lineage_id": "v4_tea_orders",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_pump_lease_001",
+      "lineage_id": "v4_pump_lease",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_cell_matrix_001",
+      "lineage_id": "v4_cell_matrix",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_plaster_rules_001",
+      "lineage_id": "v4_plaster_rules",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_crate_duties_001",
+      "lineage_id": "v4_crate_duties",
+      "split": "train"
+    },
+    {
+      "template_id": "v4_sieve_rack_001",
+      "lineage_id": "v4_sieve_rack",
+      "split": "test"
+    },
+    {
+      "template_id": "v4_button_record_001",
+      "lineage_id": "v4_button_record",
+      "split": "test"
+    },
+    {
+      "template_id": "v4_flag_grid_001",
+      "lineage_id": "v4_flag_grid",
+      "split": "test"
+    },
+    {
+      "template_id": "v4_lock_shop_001",
+      "lineage_id": "v4_lock_shop",
+      "split": "test"
+    },
+    {
+      "template_id": "v4_paper_supply_001",
+      "lineage_id": "v4_paper_supply",
+      "split": "test"
+    },
+    {
+      "template_id": "v4_flour_profile_001",
+      "lineage_id": "v4_flour_profile",
+      "split": "test"
+    },
+    {
+      "template_id": "v4_screen_contract_001",
+      "lineage_id": "v4_screen_contract",
+      "split": "test"
+    },
+    {
+      "template_id": "v4_ink_acceptance_001",
+      "lineage_id": "v4_ink_acceptance",
+      "split": "test"
+    }
+  ],
+  "by_template": {
+    "production_by_product_002": 13,
+    "production_tank_dispatch_table_001": 13,
+    "v3_press_limits_001": 12,
+    "v3_loom_minutes_001": 12,
+    "v3_kiln_quota_001": 13,
+    "v3_thread_orders_001": 12,
+    "production_tile_process_steps_001": 13,
+    "production_metal_vector_cards_001": 13,
+    "v3_dye_batches_001": 12,
+    "v3_pump_hours_001": 12,
+    "v3_adhesive_release_001": 13,
+    "v3_display_slots_001": 12,
+    "mixing_by_requirement_002": 13,
+    "mixing_cleaner_catalog_cards_001": 13,
+    "v3_translation_quotes_001": 12,
+    "v3_bird_counts_001": 12,
+    "v3_feed_blend_001": 13,
+    "v3_pallet_booking_001": 12,
+    "mixing_salt_bid_comparison_001": 13,
+    "mixing_beverage_deficits_001": 13,
+    "v3_filter_thresholds_001": 12,
+    "v3_enzyme_draw_001": 12,
+    "v3_mosquito_survey_001": 13,
+    "v3_boiler_cofiring_001": 12,
+    "v4_kiln_ledger_001": 50,
+    "v4_glass_log_001": 50,
+    "v4_badge_lane_001": 63,
+    "v4_pottery_limits_001": 62,
+    "v4_wax_line_001": 50,
+    "v4_sign_card_001": 50,
+    "v4_stage_matrix_001": 63,
+    "v4_fibre_cards_001": 62,
+    "v4_mineral_sheet_001": 50,
+    "v4_seed_score_001": 50,
+    "v4_pump_lease_001": 63,
+    "v4_cell_matrix_001": 62,
+    "v4_stone_spec_001": 50,
+    "v4_tea_orders_001": 50,
+    "v4_plaster_rules_001": 63,
+    "v4_crate_duties_001": 62,
+    "production_packaging_capacity_memo_001": 10,
+    "v3_relay_service_001": 5,
+    "production_fabric_orders_by_limit_001": 10,
+    "v3_milling_dispatch_001": 5,
+    "mixing_garden_requirement_note_001": 5,
+    "v3_mortar_spec_001": 5,
+    "v3_water_sampling_001": 5,
+    "mixing_potting_reverse_invoice_001": 10,
+    "v3_lamp_calibration_001": 5,
+    "v4_sieve_rack_001": 8,
+    "v4_flag_grid_001": 8,
+    "v4_button_record_001": 8,
+    "v4_lock_shop_001": 8,
+    "v4_paper_supply_001": 8,
+    "v4_screen_contract_001": 8,
+    "v4_flour_profile_001": 8,
+    "v4_ink_acceptance_001": 8
+  },
+  "seed_start": 40000,
+  "next_seed": 41487,
+  "geometry_by_group": {
+    "train/production/2/axis": 90,
+    "train/production/2/interior": 10,
+    "train/production/2_mixed/axis": 105,
+    "train/production/2_mixed/interior": 20,
+    "train/production/3/axis": 80,
+    "train/production/3/interior": 20,
+    "train/production/3_mixed/axis": 96,
+    "train/production/3_mixed/interior": 29,
+    "train/mixing/2/interior": 13,
+    "train/mixing/2/axis": 87,
+    "train/mixing/2_mixed/axis": 115,
+    "train/mixing/2_mixed/interior": 10,
+    "train/mixing/3/interior": 28,
+    "train/mixing/3/axis": 72,
+    "train/mixing/3_mixed/axis": 93,
+    "train/mixing/3_mixed/interior": 32,
+    "test/production/2/interior": 3,
+    "test/production/2/axis": 5,
+    "test/production/2_mixed/interior": 3,
+    "test/production/2_mixed/axis": 5,
+    "test/production/3/interior": 3,
+    "test/production/3/axis": 5,
+    "test/production/3_mixed/interior": 3,
+    "test/production/3_mixed/axis": 5,
+    "test/mixing/2/interior": 3,
+    "test/mixing/2/axis": 5,
+    "test/mixing/2_mixed/interior": 3,
+    "test/mixing/2_mixed/axis": 5,
+    "test/mixing/3/interior": 3,
+    "test/mixing/3/axis": 5,
+    "test/mixing/3_mixed/interior": 3,
+    "test/mixing/3_mixed/axis": 5
+  },
+  "rejections": {
+    "solver_infeasible": 430,
+    "geometry": 93
+  },
+  "files": {
+    "train.jsonl": {
+      "examples": 1200,
+      "sha256": "2fa9d6569f6858a1b48c419e9f70a20492afb41067f5303b801706ecc33691ba"
+    },
+    "validation.jsonl": {
+      "examples": 60,
+      "sha256": "bc3086289969d37d9e6eb001d857ba2e5d311728f67f134f21a49aca172774f6"
+    },
+    "test.jsonl": {
+      "examples": 64,
+      "sha256": "a2109b3ee29669005bc8231852b518d6f6b0abcb5b2dca07e5d63055ce822e67"
+    }
+  }
+}

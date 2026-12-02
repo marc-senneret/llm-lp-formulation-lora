@@ -1,0 +1,14 @@
+{
+  "master_seed": 40000,
+  "per_family_and_size": {
+    "train": 100,
+    "test": 8
+  },
+  "mixed_per_family_and_size": {
+    "train": 125,
+    "test": 8
+  },
+  "test_interior_per_family_and_size": 3,
+  "positive_variable_tolerance": 0.000001,
+  "blind_sha256_utf8_lf": "d11beac35be7e6c6f05d9214628f535520776591d4242bef9c9cd2eaefe7c36c"
+}

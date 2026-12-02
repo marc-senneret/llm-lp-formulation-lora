@@ -1,0 +1,446 @@
+[
+  {
+    "template_id": "v4_kiln_ledger_001",
+    "lineage_id": "v4_kiln_ledger",
+    "split": "train",
+    "family": "production",
+    "constraint_count": 2,
+    "layout": "header",
+    "text": "The kiln ledger lists use per tray. Maximize the receipts, USD {objective_x1} per tray of copper tile (x1) and USD {objective_x2} per tray of slate tile (x2).\nInput | Slate tile | Copper tile | Quantity available\nGlaze | {constraint_2_x2} | {constraint_2_x1} | {rhs_2}\nHeat | {constraint_1_x2} | {constraint_1_x1} | {rhs_1}\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"copper tile","unit":"tray"},{"name":"x2","meaning":"slate tile","unit":"tray"}],
+    "objective": {"meaning":"total return","sense":"max","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [2,1],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Heat","sense":"<=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Glaze","sense":"<=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_glass_log_001",
+    "lineage_id": "v4_glass_log",
+    "split": "train",
+    "family": "production",
+    "constraint_count": 2,
+    "layout": "header",
+    "text": "Assign x1 to clear glass and x2 to frosted glass. Their margins per tray are USD {objective_x1} and USD {objective_x2} in that order. Maximize total margin. The entries under the glass names are per tray.\nMaximum allocation | Input | Clear glass | Frosted glass\n{rhs_1} | Oven time | {constraint_1_x1} | {constraint_1_x2}\n{rhs_2} | Coolant | {constraint_2_x1} | {constraint_2_x2}\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"clear glass","unit":"tray"},{"name":"x2","meaning":"frosted glass","unit":"tray"}],
+    "objective": {"meaning":"total return","sense":"max","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [1,2],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Oven time","sense":"<=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Coolant","sense":"<=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_wax_line_001",
+    "lineage_id": "v4_wax_line",
+    "split": "train",
+    "family": "production",
+    "constraint_count": 3,
+    "layout": "costs",
+    "text": "The shop earns USD {objective_x1} per tray of beeswax (x1) and USD {objective_x2} per tray of soy wax (x2). Maximize earnings. Wrapping can use {rhs_3} units, tank time {rhs_1} and cooling {rhs_2}, each as an upper limit. For soy wax, one tray takes {constraint_2_x2} cooling, {constraint_3_x2} wrapping and {constraint_1_x2} tank-time units. For beeswax, one tray takes {constraint_1_x1} tank-time, {constraint_2_x1} cooling and {constraint_3_x1} wrapping units.\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"beeswax","unit":"tray"},{"name":"x2","meaning":"soy wax","unit":"tray"}],
+    "objective": {"meaning":"total return","sense":"max","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [3,1,2],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Tank time","sense":"<=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Cooling","sense":"<=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"},
+      {"position":3,"reference_constraint_index":2,"meaning":"Wrapping","sense":"<=","coefficient_fields":["constraint_3_x1","constraint_3_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_3","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_sign_card_001",
+    "lineage_id": "v4_sign_card",
+    "split": "train",
+    "family": "production",
+    "constraint_count": 3,
+    "layout": "reverse",
+    "text": "Enter square signs as x2 and round signs as x1. The row below for each sign type gives figures per tray. Maximize proceeds.\nSign | Paint | Film | Resin | Proceeds in USD\nSquare | {constraint_3_x2} | {constraint_2_x2} | {constraint_1_x2} | {objective_x2}\nRound | {constraint_3_x1} | {constraint_2_x1} | {constraint_1_x1} | {objective_x1}\nAllow no more than {rhs_1} resin units, {rhs_2} film units or {rhs_3} paint units.\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"round signs","unit":"tray"},{"name":"x2","meaning":"square signs","unit":"tray"}],
+    "objective": {"meaning":"total return","sense":"max","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [3,2,1],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Resin","sense":"<=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Film","sense":"<=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"},
+      {"position":3,"reference_constraint_index":2,"meaning":"Paint","sense":"<=","coefficient_fields":["constraint_3_x1","constraint_3_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_3","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_badge_lane_001",
+    "lineage_id": "v4_badge_lane",
+    "split": "train",
+    "family": "production",
+    "constraint_count": 2,
+    "layout": "header",
+    "text": "Sell trays of foil badges (x1) and cloth badges (x2) for USD {objective_x1} and USD {objective_x2} per tray. Maximize sales. Use the per-tray columns to compute each total.\nMetric | Foil | Cloth | Comparison for the total\nCutting | {constraint_1_x1} | {constraint_1_x2} | {rhs_1} or less\nVisibility | {constraint_2_x1} | {constraint_2_x2} | {rhs_2} or more\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"foil badges","unit":"tray"},{"name":"x2","meaning":"cloth badges","unit":"tray"}],
+    "objective": {"meaning":"total return","sense":"max","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [1,2],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Cutting","sense":"<=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Visibility","sense":">=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_pottery_limits_001",
+    "lineage_id": "v4_pottery_limits",
+    "split": "train",
+    "family": "production",
+    "constraint_count": 2,
+    "layout": "costs",
+    "text": "Maximize revenue from amber pottery (x1), sold for USD {objective_x1} per tray, and grey pottery (x2), sold for USD {objective_x2} per tray. A grey tray uses {constraint_2_x2} shelf units and adds {constraint_1_x2} display credits. An amber tray uses {constraint_2_x1} shelf units and adds {constraint_1_x1} display credits. Earn {rhs_1} or more display credits within an allowance of {rhs_2} shelf units.\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"amber pottery","unit":"tray"},{"name":"x2","meaning":"grey pottery","unit":"tray"}],
+    "objective": {"meaning":"total return","sense":"max","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [2,1],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Display credit","sense":">=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Shelf usage","sense":"<=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_stage_matrix_001",
+    "lineage_id": "v4_stage_matrix",
+    "split": "train",
+    "family": "production",
+    "constraint_count": 3,
+    "layout": "header",
+    "text": "The sale value per tray is USD {objective_x1} for matte panels (x1) and USD {objective_x2} for gloss panels (x2). Maximize sales. Each row gives the acceptance rule for its total and the per-tray figures.\nMetric | Rule | Gloss panels | Matte panels\nContrast | at least {rhs_3} | {constraint_3_x2} | {constraint_3_x1}\nAssembly | at most {rhs_2} | {constraint_2_x2} | {constraint_2_x1}\nCoverage | at least {rhs_1} | {constraint_1_x2} | {constraint_1_x1}\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"matte panels","unit":"tray"},{"name":"x2","meaning":"gloss panels","unit":"tray"}],
+    "objective": {"meaning":"total return","sense":"max","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [3,2,1],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Coverage","sense":">=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Assembly","sense":"<=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"},
+      {"position":3,"reference_constraint_index":2,"meaning":"Contrast","sense":">=","coefficient_fields":["constraint_3_x1","constraint_3_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_3","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_fibre_cards_001",
+    "lineage_id": "v4_fibre_cards",
+    "split": "train",
+    "family": "production",
+    "constraint_count": 3,
+    "layout": "reverse",
+    "text": "The linen sheets (x2) return USD {objective_x2} per tray. A tray accounts for {constraint_3_x2} binder units, {constraint_1_x2} rack-time units and {constraint_2_x2} strength points. Hemp sheets (x1) return USD {objective_x1} per tray and account for {constraint_2_x1} strength points, {constraint_3_x1} binder units and {constraint_1_x1} rack-time units. Maximize total return. Aim for at least {rhs_2} strength points. The rack-time and binder budgets are capped at {rhs_1} and {rhs_3} units, respectively.\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"hemp sheets","unit":"tray"},{"name":"x2","meaning":"linen sheets","unit":"tray"}],
+    "objective": {"meaning":"total return","sense":"max","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [3,1,2],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Rack time","sense":"<=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Strength","sense":">=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"},
+      {"position":3,"reference_constraint_index":2,"meaning":"Binder","sense":"<=","coefficient_fields":["constraint_3_x1","constraint_3_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_3","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_mineral_sheet_001",
+    "lineage_id": "v4_mineral_sheet",
+    "split": "train",
+    "family": "mixing",
+    "constraint_count": 2,
+    "layout": "header",
+    "text": "Buy white meal (x1) at USD {objective_x1} per tray or red meal (x2) at USD {objective_x2} per tray, and minimize spending. The meal columns report contributions per tray.\nRequired combined amount | Component | Red meal | White meal\n{rhs_1} | Calcium | {constraint_1_x2} | {constraint_1_x1}\n{rhs_2} | Silica | {constraint_2_x2} | {constraint_2_x1}\nEach requirement is a lower bound.\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"white meal","unit":"tray"},{"name":"x2","meaning":"red meal","unit":"tray"}],
+    "objective": {"meaning":"total cost","sense":"min","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [1,2],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Calcium","sense":">=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Silica","sense":">=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_seed_score_001",
+    "lineage_id": "v4_seed_score",
+    "split": "train",
+    "family": "mixing",
+    "constraint_count": 2,
+    "layout": "header",
+    "text": "Let x1 represent prairie seed and x2 upland seed. Minimize the purchase cost using the per-tray prices in the grid. The last row gives lower bounds for the combined scores.\nSource | Rooting score | Cover score | Price in USD\nPrairie seed | {constraint_2_x1} | {constraint_1_x1} | {objective_x1}\nUpland seed | {constraint_2_x2} | {constraint_1_x2} | {objective_x2}\nMinimum score to qualify | {rhs_2} | {rhs_1} | --\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"prairie seed","unit":"tray"},{"name":"x2","meaning":"upland seed","unit":"tray"}],
+    "objective": {"meaning":"total cost","sense":"min","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [2,1],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Cover","sense":">=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Rooting","sense":">=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_stone_spec_001",
+    "lineage_id": "v4_stone_spec",
+    "split": "train",
+    "family": "mixing",
+    "constraint_count": 3,
+    "layout": "header",
+    "text": "An engineer minimizes the bill for river aggregate (x1, USD {objective_x1} per tray) and quarry aggregate (x2, USD {objective_x2} per tray). The scores shown for each material are per tray. A combination qualifies only at or above the listed cutoffs.\nScore | River aggregate | Cutoff | Quarry aggregate\nGrip | {constraint_1_x1} | {rhs_1} | {constraint_1_x2}\nDrainage | {constraint_2_x1} | {rhs_2} | {constraint_2_x2}\nWear resistance | {constraint_3_x1} | {rhs_3} | {constraint_3_x2}\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"river aggregate","unit":"tray"},{"name":"x2","meaning":"quarry aggregate","unit":"tray"}],
+    "objective": {"meaning":"total cost","sense":"min","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [1,2,3],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Grip","sense":">=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Drainage","sense":">=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"},
+      {"position":3,"reference_constraint_index":2,"meaning":"Wear resistance","sense":">=","coefficient_fields":["constraint_3_x1","constraint_3_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_3","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_tea_orders_001",
+    "lineage_id": "v4_tea_orders",
+    "split": "train",
+    "family": "mixing",
+    "constraint_count": 3,
+    "layout": "reverse",
+    "text": "Order autumn tea as x2 and spring tea as x1, and minimize the purchase price. Each autumn tray costs USD {objective_x2} and delivers {constraint_3_x2} color points, {constraint_1_x2} body points and {constraint_2_x2} aroma points. Each spring tray costs USD {objective_x1} and delivers {constraint_2_x1} aroma points, {constraint_3_x1} color points and {constraint_1_x1} body points. Demand no fewer than {rhs_1} body, {rhs_2} aroma and {rhs_3} color points.\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"spring tea","unit":"tray"},{"name":"x2","meaning":"autumn tea","unit":"tray"}],
+    "objective": {"meaning":"total cost","sense":"min","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [3,1,2],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Body","sense":">=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Aroma","sense":">=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"},
+      {"position":3,"reference_constraint_index":2,"meaning":"Color","sense":">=","coefficient_fields":["constraint_3_x1","constraint_3_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_3","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_pump_lease_001",
+    "lineage_id": "v4_pump_lease",
+    "split": "train",
+    "family": "mixing",
+    "constraint_count": 2,
+    "layout": "costs",
+    "text": "Minimize rental spending at USD {objective_x2} for a tray of diaphragm pumps (x2) and USD {objective_x1} for a tray of piston pumps (x1). Piston pumps supply {constraint_2_x1} volume units and burn {constraint_1_x1} fuel units per tray. Diaphragm pumps supply {constraint_2_x2} volume units and burn {constraint_1_x2} fuel units per tray. Supply no less than {rhs_2} volume units and burn at most {rhs_1} fuel units in total.\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"piston pumps","unit":"tray"},{"name":"x2","meaning":"diaphragm pumps","unit":"tray"}],
+    "objective": {"meaning":"total cost","sense":"min","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [2,1],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Fuel","sense":"<=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Volume","sense":">=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_cell_matrix_001",
+    "lineage_id": "v4_cell_matrix",
+    "split": "train",
+    "family": "mixing",
+    "constraint_count": 2,
+    "layout": "header",
+    "text": "The cell types are sodium (x1) and zinc (x2), priced at USD {objective_x1} and USD {objective_x2} per tray. Minimize the invoice. The readings in the ingredient columns are contributions from a tray.\nTotal must be | Reading | Zinc | Sodium | Threshold\nBelow or equal | Heat | {constraint_2_x2} | {constraint_2_x1} | {rhs_2}\nAbove or equal | Charge | {constraint_1_x2} | {constraint_1_x1} | {rhs_1}\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"sodium cells","unit":"tray"},{"name":"x2","meaning":"zinc cells","unit":"tray"}],
+    "objective": {"meaning":"total cost","sense":"min","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [2,1],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Charge","sense":">=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Heat","sense":"<=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_plaster_rules_001",
+    "lineage_id": "v4_plaster_rules",
+    "split": "train",
+    "family": "mixing",
+    "constraint_count": 3,
+    "layout": "header",
+    "text": "Use x1 for lime plaster and x2 for gypsum plaster. Their prices per tray are USD {objective_x1} and USD {objective_x2}. Minimize cost. Columns for the plasters show readings per tray. The threshold and the qualifier in each row govern the combined total.\nReading | Lime | Gypsum | Threshold | Qualifier\nAdhesion | {constraint_1_x1} | {constraint_1_x2} | {rhs_1} | lower limit\nDust | {constraint_2_x1} | {constraint_2_x2} | {rhs_2} | upper limit\nWhiteness | {constraint_3_x1} | {constraint_3_x2} | {rhs_3} | lower limit\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"lime plaster","unit":"tray"},{"name":"x2","meaning":"gypsum plaster","unit":"tray"}],
+    "objective": {"meaning":"total cost","sense":"min","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [1,2,3],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Adhesion","sense":">=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Dust","sense":"<=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"},
+      {"position":3,"reference_constraint_index":2,"meaning":"Whiteness","sense":">=","coefficient_fields":["constraint_3_x1","constraint_3_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_3","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_crate_duties_001",
+    "lineage_id": "v4_crate_duties",
+    "split": "train",
+    "family": "mixing",
+    "constraint_count": 3,
+    "layout": "costs",
+    "text": "Buy cork crates (x1) and wood crates (x2) by the tray and minimize the bill. Wood costs USD {objective_x2} per tray, uses {constraint_3_x2} weight units and {constraint_1_x2} handling units, and gives {constraint_2_x2} protection points. Cork uses {constraint_1_x1} handling units and {constraint_3_x1} weight units and gives {constraint_2_x1} protection points per tray. Its price is USD {objective_x1} per tray. Protection must reach {rhs_2} points, handling is limited to {rhs_1} units and weight cannot exceed {rhs_3} units.\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"cork crates","unit":"tray"},{"name":"x2","meaning":"wood crates","unit":"tray"}],
+    "objective": {"meaning":"total cost","sense":"min","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [3,1,2],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Handling","sense":"<=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Protection","sense":">=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"},
+      {"position":3,"reference_constraint_index":2,"meaning":"Weight","sense":"<=","coefficient_fields":["constraint_3_x1","constraint_3_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_3","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_sieve_rack_001",
+    "lineage_id": "v4_sieve_rack",
+    "split": "test",
+    "family": "production",
+    "constraint_count": 2,
+    "layout": "header",
+    "text": "Maximize factory margin on x1 trays of wide sieves and x2 trays of fine sieves. The margin is USD {objective_x1} for a wide tray or USD {objective_x2} for a fine tray. Dashes separate the labels from the figures. Requirements for a tray are in the first two numeric columns.\nResource --- Wide | Fine | Inventory ceiling\nMesh --- {constraint_1_x1} | {constraint_1_x2} | {rhs_1}\nRack time --- {constraint_2_x1} | {constraint_2_x2} | {rhs_2}\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"wide sieves","unit":"tray"},{"name":"x2","meaning":"fine sieves","unit":"tray"}],
+    "objective": {"meaning":"total return","sense":"max","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [1,2],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Mesh","sense":"<=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Rack time","sense":"<=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_button_record_001",
+    "lineage_id": "v4_button_record",
+    "split": "test",
+    "family": "production",
+    "constraint_count": 3,
+    "layout": "reverse",
+    "text": "Brass buttons are x2 and silver buttons are x1. To maximize margin, count USD {objective_x2} for every brass tray and USD {objective_x1} for every silver tray. Backing is limited to {rhs_3} units, wire to {rhs_1} and stamping to {rhs_2}. The silver tray needs {constraint_2_x1} stamping units, {constraint_3_x1} backing units and {constraint_1_x1} wire units. A brass tray calls for {constraint_1_x2} wire units, {constraint_2_x2} stamping units and {constraint_3_x2} backing units.\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"silver buttons","unit":"tray"},{"name":"x2","meaning":"brass buttons","unit":"tray"}],
+    "objective": {"meaning":"total return","sense":"max","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [3,1,2],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Wire","sense":"<=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Stamping","sense":"<=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"},
+      {"position":3,"reference_constraint_index":2,"meaning":"Backing","sense":"<=","coefficient_fields":["constraint_3_x1","constraint_3_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_3","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_flag_grid_001",
+    "lineage_id": "v4_flag_grid",
+    "split": "test",
+    "family": "production",
+    "constraint_count": 2,
+    "layout": "header",
+    "text": "Sell x1 trays of short flags and x2 trays of tall flags. The goal is the greatest sales revenue. The grid pairs each measure with the amount per tray, followed by rules on the totals.\nLine | Sewing units | Reach points | USD revenue\nTall | {constraint_2_x2} | {constraint_1_x2} | {objective_x2}\nShort | {constraint_2_x1} | {constraint_1_x1} | {objective_x1}\nTotals must satisfy: sewing not above {rhs_2} and reach not below {rhs_1}.\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"short flags","unit":"tray"},{"name":"x2","meaning":"tall flags","unit":"tray"}],
+    "objective": {"meaning":"total return","sense":"max","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [2,1],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Reach","sense":">=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Sewing","sense":"<=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_lock_shop_001",
+    "lineage_id": "v4_lock_shop",
+    "split": "test",
+    "family": "production",
+    "constraint_count": 3,
+    "layout": "costs",
+    "text": "Maximize the revenue from keyed locks (x1) and code locks (x2). The code locks earn USD {objective_x2} per tray, draw {constraint_3_x2} polishing units and {constraint_1_x2} cutting units, and bring {constraint_2_x2} security credits. For a keyed tray the security credit is {constraint_2_x1}, polishing draw {constraint_3_x1}, cutting draw {constraint_1_x1} and revenue USD {objective_x1}. Stay within {rhs_1} cutting and {rhs_3} polishing units while achieving at least {rhs_2} security credits.\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"keyed locks","unit":"tray"},{"name":"x2","meaning":"code locks","unit":"tray"}],
+    "objective": {"meaning":"total return","sense":"max","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [3,1,2],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Cutting","sense":"<=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Security","sense":">=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"},
+      {"position":3,"reference_constraint_index":2,"meaning":"Polish","sense":"<=","coefficient_fields":["constraint_3_x1","constraint_3_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_3","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_paper_supply_001",
+    "lineage_id": "v4_paper_supply",
+    "split": "test",
+    "family": "mixing",
+    "constraint_count": 2,
+    "layout": "header",
+    "text": "Minimize the amount paid for x1 trays of kraft stock at USD {objective_x1} and x2 trays of cotton stock at USD {objective_x2} apiece. The stock columns give points per tray. Combined scores must meet or beat the benchmarks.\nBenchmark | Property | Cotton stock | Kraft stock\n{rhs_2} | Fold strength | {constraint_2_x2} | {constraint_2_x1}\n{rhs_1} | Opacity | {constraint_1_x2} | {constraint_1_x1}\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"kraft stock","unit":"tray"},{"name":"x2","meaning":"cotton stock","unit":"tray"}],
+    "objective": {"meaning":"total cost","sense":"min","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [2,1],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Opacity","sense":">=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Fold strength","sense":">=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_flour_profile_001",
+    "lineage_id": "v4_flour_profile",
+    "split": "test",
+    "family": "mixing",
+    "constraint_count": 3,
+    "layout": "reverse",
+    "text": "A tray of barley flour (x2) is priced at USD {objective_x2} and a tray of rye flour (x1) at USD {objective_x1}. Find the least expensive purchase. Read each line as contributions from one tray.\nBarley: {constraint_2_x2} binding, {constraint_3_x2} crumb, {constraint_1_x2} texture.\nRye: {constraint_3_x1} crumb, {constraint_1_x1} texture, {constraint_2_x1} binding.\nQualifying totals are {rhs_1} texture points or higher, {rhs_2} binding points or higher and {rhs_3} crumb points or higher.\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"rye flour","unit":"tray"},{"name":"x2","meaning":"barley flour","unit":"tray"}],
+    "objective": {"meaning":"total cost","sense":"min","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [2,3,1],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Texture","sense":">=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Binding","sense":">=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"},
+      {"position":3,"reference_constraint_index":2,"meaning":"Crumb","sense":">=","coefficient_fields":["constraint_3_x1","constraint_3_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_3","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_screen_contract_001",
+    "lineage_id": "v4_screen_contract",
+    "split": "test",
+    "family": "mixing",
+    "constraint_count": 2,
+    "layout": "costs",
+    "text": "Contract for trays of mesh screens (x1) and cloth screens (x2). Pay USD {objective_x1} and USD {objective_x2}, respectively, per tray and minimize total payment. A mesh tray provides {constraint_2_x1} capture points at a cleaning burden of {constraint_1_x1} units. A cloth tray puts {constraint_1_x2} units on the cleaning budget and provides {constraint_2_x2} capture points. The cleaning budget is {rhs_1} units and the capture score may not fall short of {rhs_2}.\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"mesh screens","unit":"tray"},{"name":"x2","meaning":"cloth screens","unit":"tray"}],
+    "objective": {"meaning":"total cost","sense":"min","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [2,1],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Cleaning","sense":"<=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Capture","sense":">=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  },
+  {
+    "template_id": "v4_ink_acceptance_001",
+    "lineage_id": "v4_ink_acceptance",
+    "split": "test",
+    "family": "mixing",
+    "constraint_count": 3,
+    "layout": "header",
+    "text": "Minimize the purchase cost of trays of oil ink (x1) and water ink (x2). One tray costs USD {objective_x1} for oil ink and USD {objective_x2} for water ink. The range column applies to the combined amount. Each ink column refers to a single tray.\nTest | Acceptable range | Oil | Water\nDrying | {rhs_2} or below | {constraint_2_x1} | {constraint_2_x2}\nDurability | from {rhs_3} upward | {constraint_3_x1} | {constraint_3_x2}\nDensity | from {rhs_1} upward | {constraint_1_x1} | {constraint_1_x2}\nBoth tray quantities are nonnegative real numbers.",
+    "variables": [{"name":"x1","meaning":"oil ink","unit":"tray"},{"name":"x2","meaning":"water ink","unit":"tray"}],
+    "objective": {"meaning":"total cost","sense":"min","unit":"USD","coefficient_fields":["objective_x1","objective_x2"],"coefficient_units":["USD/tray","USD/tray"]},
+    "constraint_order_in_text": [2,3,1],
+    "constraint_mapping": [
+      {"position":1,"reference_constraint_index":0,"meaning":"Density","sense":">=","coefficient_fields":["constraint_1_x1","constraint_1_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_1","rhs_unit":"unit"},
+      {"position":2,"reference_constraint_index":1,"meaning":"Drying","sense":"<=","coefficient_fields":["constraint_2_x1","constraint_2_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_2","rhs_unit":"unit"},
+      {"position":3,"reference_constraint_index":2,"meaning":"Durability","sense":">=","coefficient_fields":["constraint_3_x1","constraint_3_x2"],"coefficient_units":["unit/tray","unit/tray"],"rhs_field":"rhs_3","rhs_unit":"unit"}
+    ],
+    "status": "accepted",
+    "provenance": {"author":"Codex","date":"2026-12-02"}
+  }
+]

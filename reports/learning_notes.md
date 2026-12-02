@@ -3,6 +3,50 @@
 Journal du projet : décisions prises, raisons, ce qui a été réellement exécuté. 
 Les valeurs exactes de la machine sont dans `runs/computer_state.json`.
 
+## 2 décembre 2026 — V4, hausse du volume sur les erreurs v3
+
+L’expérience reprend les 300 cas d’entraînement de la v3 et en ajoute 900, dont 501 en tableau et 500 à sens mixtes. Les nouveaux gabarits ciblent l’association des coefficients à la bonne variable et à la bonne contrainte, ainsi que la lecture des minimums. La validation reprend les 60 cas v3 à l’identique. Un nouveau test de 64 exemples issus de huit lignées réservées a été figé avant le lancement.
+
+L’aperçu et le corpus final ont les mêmes fichiers de données à l’octet près. Les 1 324 références sont résolues par HiGHS et uniques après normalisation. Le contrôle `--check-only` valide les 1 260 encodages supervisés et le masque sur les extrêmes du train (368 à 489 tokens). Les tests donnent 92 succès et 1 xfail. [Protocole v4](protocole_v4.md)
+
+L’entraînement v4 a terminé 225 pas en 35 min 54 s. Après passage à des lots d’inférence de 8 avant le premier score agrégé, les trois checkpoints obtiennent 31/60, 36/60 et 37/60 formulations exactes. La v3, réévaluée dans les mêmes conditions, donne 28/60. L’époque 3 de la v4 est retenue.
+
+Sur le test v4, la comparaison passe de 19 à 34 formulations exactes sur 64, avec 18 gains et 3 régressions. Les deux lignées en ordre inversé restent à 0/16. Le diagnostic historique reste à 16/20 pour les deux versions en lots de 1. `costs_2` est corrigé et `header_3` régresse. Les scores ont été recalculés à partir des réponses brutes. [Résultats v4](resultats_formulation_programmes_lineaires_lora.md#itération-v4--900-exemples-dentraînement-ciblés)
+
+## 2 décembre 2026 — Relecture de l'aperçu v3 et critère de sélection
+
+Les 21 rendus de diagnostic de `runs/corpus_v3_preview_r2/relecture.md` ont été relus : variables, coefficients, unités et sens concordent avec les références. Les empreintes de l'aperçu ont été vérifiées. Les tests donnent 91 succès et 1 xfail. L'ancien aperçu `runs/corpus_v3_preview/` a été supprimé.
+
+**Critère de sélection maintenu**, dans l'ordre : formulations exactes sur la validation, puis loss de validation, puis l'époque la plus précoce. La réussite numérique ne sanctionne pas une contrainte omise quand l'optimum ne change pas (trois cas en v2), alors que la formulation exacte la sanctionne.
+
+**Limite de couverture** : les 5 tableaux de validation viennent tous de `mortar_spec`, qui ne contient que des minimums. Les 20 cas mixtes de validation sont tous en prose. Les deux sous-scores seront rapportés pour chaque checkpoint, sans entrer dans la sélection. Le tableau à sens mixtes ne sera mesuré que sur le lot réservé.
+
+Sur instruction de Marc, les 21 gabarits ont été admis dans `templates/corpus_v3_candidates.json`. Les fichiers `train.jsonl` et `validation.jsonl` générés dans `data/v3/` sont identiques à l'aperçu relu à l'octet près. Le contrôle `--check-only` a encodé les 360 exemples et vérifié le masque de loss sur les exemples de train le plus court et le plus long (489 tokens pour le plus long).
+
+L'entraînement v3 a terminé trois époques et 57 pas d'optimisation en 9 min 51 s sur la RTX 4060. Les trois checkpoints de `runs/lora_v3/` ont été vérifiés avec l'empreinte du manifeste final. Les losses de validation par époque sont 0,04340, 0,03865 et 0,04128.
+
+Les trois évaluations par génération sur la validation ont donné 19/60, 25/60 et 27/60 formulations exactes. L'époque 3 est retenue selon le critère préétabli. Les prédictions brutes et les sous-scores sont référencés dans le [rapport de résultats](resultats_formulation_programmes_lineaires_lora.md#itération-v3--sélection-sur-la-validation).
+
+La comparaison finale sur les 20 cas réservés donne 12/20 formulations exactes pour la v2 (époque 2) et 16/20 pour la v3 (époque 3), avec cinq améliorations et une régression. L'empreinte du lot et les réglages de décodage correspondent au protocole. Les quatre scores ont été recalculés à partir des réponses brutes. [Résultats et erreurs par cas](resultats_formulation_programmes_lineaires_lora.md#comparaison-v2-et-v3-sur-le-lot-réservé)
+
+## 27 novembre 2026 — Relecture des gabarits candidats v3
+
+Contrôle de `templates/corpus_v3_candidates.json`. Les 20 gabarits de Codex sont structurellement corrects, et leurs références sont justes au rendu à valeurs distinctes. Quatre corrections :
+
+1. **Ajout de `v3_mortar_spec_001`.** C'est un gabarit de validation en tableau (mélange, 2 contraintes, colonne « Lowest acceptable total »). Sans lui, la validation ne contenait aucun tableau.
+2. **Les quatre tableaux mixtes du train partageaient la même charpente.** Ils ont été réécrits en quatre mises en page distinctes : règle par ligne, tableau transposé, cible avant les coefficients, liste à puces.
+3. **`display_slots`.** La variable « floor exhibit » devient « central exhibit » : « Floor » servait aussi de mot de sens.
+4. **`dye_batches`.** « steam / rinse water » devient « mordant / dye liquor », pour supprimer le recouvrement avec `independent_production_008`.
+
+Correction mineure : `feed_blend` reçoit une formulation plus naturelle (« at most »).
+
+Vérifications :
+- recouvrement maximal de 3 séquences de 5 mots avec le lot réservé, le test indépendant et les gabarits v1 ;
+- tests verts ;
+- nouvel aperçu dans `runs/corpus_v3_preview_r2/` : 300 exemples d'entraînement, dont 100 mixtes, et 60 de validation, dont 20 mixtes, toutes admises par HiGHS.
+
+L'ancien aperçu `runs/corpus_v3_preview/` est obsolète. Il n'a pas pu être supprimé, car ses fichiers étaient verrouillés. Les gabarits restent `needs_review` en attendant la relecture de Marc.
+
 ## 27 novembre 2026 — Évaluation finale de la v2 (exécutée une fois)
 
 Base et `runs/lora_v2/epoch_2`, en glouton, pénalité 1,0. Synthétique en lots de 8, indépendant en lots de 1. Sorties : `runs/final_v2_*.json`.

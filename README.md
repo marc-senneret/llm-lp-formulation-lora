@@ -4,7 +4,7 @@ Translate short English word problems into linear programmes (JSON), let a solve
 
 Scope is deliberately small: two non-negative continuous variables, two or three constraints, two families (production / profit maximisation with caps, and mixing / cost minimisation with minimum requirements). A null or negative result was considered acceptable.
 
-Detailed reports and the project log are in French: [results](reports/results.md), [diagnostic](reports/diagnostic_sens_contraintes.md), [learning notes](reports/learning_notes.md), [French README](README.fr.md).
+Detailed reports and the project log are in French. [Results](reports/resultats_formulation_programmes_lineaires_lora.md) · [V4 protocol](reports/protocole_v4.md) · [Diagnostic](reports/diagnostic_sens_contraintes.md) · [Learning notes](reports/learning_notes.md) · [French README](README.fr.md)
 
 ## Results (v1, executed)
 

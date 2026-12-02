@@ -5,6 +5,8 @@
 - `candidates.json` : liste des templates proposés, à qualifier.
 - `corpus_v1_candidates.json` : seize gabarits préparés par Codex pour l'aperçu du corpus. Les deux gabarits du pilote sont repris avec une consigne de formulation et leur lignée d'origine. Chaque entrée porte son affectation.
 - `accepted.json` : les seize gabarits admis après les contrôles et la relecture de Marc. Ce registre sert à générer les lots définitifs.
+- `corpus_v3_candidates.json` : registre des 21 gabarits supplémentaires admis pour la v3 (16 de train, 5 de validation). Les sens par ligne dans `constraint_mapping` font foi pour les nouveaux cas mixtes. Le générateur v3 reprend aussi les gabarits de train et de validation dans `accepted.json`. [Protocole v3](../reports/protocole_v3.md)
+- `corpus_v4.json` donne les 16 gabarits des 900 ajouts au train et les 8 gabarits du nouveau test réservé. Toutes les lignées du test sont réservées au test. [Protocole v4](../reports/protocole_v4.md)
 
 Chaque template contient un énoncé anglais complet. Produits, ressources, unités, nombre de contraintes et sens mathématiques sont fixes. Seuls les coefficients et seconds membres sont remplacés par des nombres. Aucun tirage de ressources et aucune concaténation de fragments textuels ne sont nécessaires.
 

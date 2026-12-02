@@ -178,6 +178,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path("configs/sft_lora.json"))
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
+    parser.add_argument("--manifest", default="corpus_v1_manifest.json",
+                        help="Manifest filename in the data directory.")
     parser.add_argument("--cache-dir", type=Path, default=Path(".hf_cache/hub"))
     parser.add_argument("--output", type=Path, default=Path("runs/lora_v1"))
     parser.add_argument("--check-only", action="store_true")
@@ -185,7 +187,7 @@ def main() -> None:
     if not args.check_only and args.output.exists():
         parser.error("Output directory already exists. Choose a new --output.")
 
-    manifest_text = (args.data_dir / "corpus_v1_manifest.json").read_text(encoding="utf-8")
+    manifest_text = (args.data_dir / args.manifest).read_text(encoding="utf-8")
     manifest = json.loads(manifest_text)
     if manifest["preview"] is not False:
         parser.error("Training requires the final corpus manifest.")

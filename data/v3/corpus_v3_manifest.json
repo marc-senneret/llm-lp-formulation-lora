@@ -1,0 +1,260 @@
+{
+  "preview": false,
+  "python": "3.13.5",
+  "scipy": "1.16.1",
+  "input_sha256_utf8_lf": {
+    "templates/accepted.json": "c9cb684445b3be04fa7f07ca9bd4a90537bcbec34be251b4213d4bd0f7b2d826",
+    "configs/corpus_v3.json": "67d76eb982726a64e8e1818312575e953d7d9438b8d5652db8a8ba920dec196c",
+    "configs/generate_v1.json": "6e045f9492fb2bf69ae42a045156c535096821dd4e63ec9aa35f8cbe37d6860c",
+    "data/v3_blind.jsonl": "d11beac35be7e6c6f05d9214628f535520776591d4242bef9c9cd2eaefe7c36c",
+    "templates/corpus_v3_candidates.json": "2ba5d10e0a2007e9964c00988b7e6e6f2a1d746382bd164e3ce0528f703740c7"
+  },
+  "template_assignments": [
+    {
+      "template_id": "production_by_product_002",
+      "lineage_id": "production_by_product",
+      "split": "train"
+    },
+    {
+      "template_id": "production_tank_dispatch_table_001",
+      "lineage_id": "tank_dispatch_table",
+      "split": "train"
+    },
+    {
+      "template_id": "production_packaging_capacity_memo_001",
+      "lineage_id": "packaging_capacity_memo",
+      "split": "validation"
+    },
+    {
+      "template_id": "production_tile_process_steps_001",
+      "lineage_id": "tile_process_steps",
+      "split": "train"
+    },
+    {
+      "template_id": "production_metal_vector_cards_001",
+      "lineage_id": "metal_vector_cards",
+      "split": "train"
+    },
+    {
+      "template_id": "production_fabric_orders_by_limit_001",
+      "lineage_id": "fabric_orders_by_limit",
+      "split": "validation"
+    },
+    {
+      "template_id": "mixing_by_requirement_002",
+      "lineage_id": "mixing_by_requirement",
+      "split": "train"
+    },
+    {
+      "template_id": "mixing_cleaner_catalog_cards_001",
+      "lineage_id": "cleaner_catalog_cards",
+      "split": "train"
+    },
+    {
+      "template_id": "mixing_garden_requirement_note_001",
+      "lineage_id": "garden_requirement_note",
+      "split": "validation"
+    },
+    {
+      "template_id": "mixing_salt_bid_comparison_001",
+      "lineage_id": "salt_bid_comparison",
+      "split": "train"
+    },
+    {
+      "template_id": "mixing_beverage_deficits_001",
+      "lineage_id": "beverage_deficits",
+      "split": "train"
+    },
+    {
+      "template_id": "mixing_potting_reverse_invoice_001",
+      "lineage_id": "potting_reverse_invoice",
+      "split": "validation"
+    },
+    {
+      "template_id": "v3_press_limits_001",
+      "lineage_id": "v3_press_limits",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_filter_thresholds_001",
+      "lineage_id": "v3_filter_thresholds",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_dye_batches_001",
+      "lineage_id": "v3_dye_batches",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_translation_quotes_001",
+      "lineage_id": "v3_translation_quotes",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_pump_hours_001",
+      "lineage_id": "v3_pump_hours",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_bird_counts_001",
+      "lineage_id": "v3_bird_counts",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_loom_minutes_001",
+      "lineage_id": "v3_loom_minutes",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_enzyme_draw_001",
+      "lineage_id": "v3_enzyme_draw",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_kiln_quota_001",
+      "lineage_id": "v3_kiln_quota",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_thread_orders_001",
+      "lineage_id": "v3_thread_orders",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_feed_blend_001",
+      "lineage_id": "v3_feed_blend",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_pallet_booking_001",
+      "lineage_id": "v3_pallet_booking",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_adhesive_release_001",
+      "lineage_id": "v3_adhesive_release",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_display_slots_001",
+      "lineage_id": "v3_display_slots",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_mosquito_survey_001",
+      "lineage_id": "v3_mosquito_survey",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_boiler_cofiring_001",
+      "lineage_id": "v3_boiler_cofiring",
+      "split": "train"
+    },
+    {
+      "template_id": "v3_relay_service_001",
+      "lineage_id": "v3_relay_service",
+      "split": "validation"
+    },
+    {
+      "template_id": "v3_water_sampling_001",
+      "lineage_id": "v3_water_sampling",
+      "split": "validation"
+    },
+    {
+      "template_id": "v3_milling_dispatch_001",
+      "lineage_id": "v3_milling_dispatch",
+      "split": "validation"
+    },
+    {
+      "template_id": "v3_lamp_calibration_001",
+      "lineage_id": "v3_lamp_calibration",
+      "split": "validation"
+    },
+    {
+      "template_id": "v3_mortar_spec_001",
+      "lineage_id": "v3_mortar_spec",
+      "split": "validation"
+    }
+  ],
+  "by_template": {
+    "production_by_product_002": 13,
+    "production_tank_dispatch_table_001": 13,
+    "v3_press_limits_001": 12,
+    "v3_loom_minutes_001": 12,
+    "v3_kiln_quota_001": 13,
+    "v3_thread_orders_001": 12,
+    "production_tile_process_steps_001": 13,
+    "production_metal_vector_cards_001": 13,
+    "v3_dye_batches_001": 12,
+    "v3_pump_hours_001": 12,
+    "v3_adhesive_release_001": 13,
+    "v3_display_slots_001": 12,
+    "mixing_by_requirement_002": 13,
+    "mixing_cleaner_catalog_cards_001": 13,
+    "v3_translation_quotes_001": 12,
+    "v3_bird_counts_001": 12,
+    "v3_feed_blend_001": 13,
+    "v3_pallet_booking_001": 12,
+    "mixing_salt_bid_comparison_001": 13,
+    "mixing_beverage_deficits_001": 13,
+    "v3_filter_thresholds_001": 12,
+    "v3_enzyme_draw_001": 12,
+    "v3_mosquito_survey_001": 13,
+    "v3_boiler_cofiring_001": 12,
+    "production_packaging_capacity_memo_001": 10,
+    "v3_relay_service_001": 5,
+    "production_fabric_orders_by_limit_001": 10,
+    "v3_milling_dispatch_001": 5,
+    "mixing_garden_requirement_note_001": 5,
+    "v3_mortar_spec_001": 5,
+    "v3_water_sampling_001": 5,
+    "mixing_potting_reverse_invoice_001": 10,
+    "v3_lamp_calibration_001": 5
+  },
+  "seed_start": 30000,
+  "next_seed": 30441,
+  "geometry_by_group": {
+    "train/production/2/axis": 46,
+    "train/production/2/interior": 4,
+    "train/production/2_mixed/axis": 20,
+    "train/production/2_mixed/interior": 5,
+    "train/production/3/axis": 38,
+    "train/production/3/interior": 12,
+    "train/production/3_mixed/axis": 22,
+    "train/production/3_mixed/interior": 3,
+    "train/mixing/2/axis": 42,
+    "train/mixing/2/interior": 8,
+    "train/mixing/2_mixed/axis": 21,
+    "train/mixing/2_mixed/interior": 4,
+    "train/mixing/3/axis": 31,
+    "train/mixing/3/interior": 19,
+    "train/mixing/3_mixed/axis": 21,
+    "train/mixing/3_mixed/interior": 4,
+    "validation/production/2/axis": 10,
+    "validation/production/2_mixed/interior": 1,
+    "validation/production/2_mixed/axis": 4,
+    "validation/production/3/axis": 8,
+    "validation/production/3/interior": 2,
+    "validation/production/3_mixed/interior": 3,
+    "validation/production/3_mixed/axis": 2,
+    "validation/mixing/2/axis": 10,
+    "validation/mixing/2_mixed/axis": 5,
+    "validation/mixing/3/axis": 7,
+    "validation/mixing/3/interior": 3,
+    "validation/mixing/3_mixed/axis": 3,
+    "validation/mixing/3_mixed/interior": 2
+  },
+  "rejections": {
+    "solver_infeasible": 81
+  },
+  "files": {
+    "train.jsonl": {
+      "examples": 300,
+      "sha256": "2799c15b29ef78115393d636959ad5ebc3b1d23dbd18fbe3f01803c4ec0b3497"
+    },
+    "validation.jsonl": {
+      "examples": 60,
+      "sha256": "bc3086289969d37d9e6eb001d857ba2e5d311728f67f134f21a49aca172774f6"
+    }
+  }
+}

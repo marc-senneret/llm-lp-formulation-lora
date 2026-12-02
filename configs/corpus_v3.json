@@ -1,0 +1,7 @@
+{
+  "master_seed": 30000,
+  "per_family_and_size": {"train": 50, "validation": 10},
+  "mixed_per_family_and_size": {"train": 25, "validation": 5},
+  "positive_variable_tolerance": 1e-6,
+  "blind_sha256_utf8_lf": "d11beac35be7e6c6f05d9214628f535520776591d4242bef9c9cd2eaefe7c36c"
+}
